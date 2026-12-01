@@ -1,0 +1,3 @@
+/target
+# Built by scripts/build-wasm-plugins.mjs.
+/decoder.wasm

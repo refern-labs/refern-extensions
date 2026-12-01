@@ -1,0 +1,27 @@
+[package]
+name = "wasm-decoder-starter"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "A refern Tier 3 format decoder: QOI image previews"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+# No dependencies. A crate you add must build for wasm32-unknown-unknown
+# without WASI or JavaScript imports (no `wasm-bindgen`, no `getrandom`
+# with `js`): refern refuses a module that imports anything.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# A standalone crate: it never joins a parent Cargo workspace.
+[workspace]

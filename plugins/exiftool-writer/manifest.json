@@ -1,0 +1,171 @@
+{
+  "id": "refern.exiftool-writer",
+  "name": "ExifTool Metadata Writer",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "Write tags, tag hierarchies, creators, ratings and descriptions into the IPTC, XMP and EXIF metadata of your files with ExifTool, and inspect every embedded tag.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "app",
+  "entry": "dist/index.html",
+  "permissions": {
+    "scopes": ["read", "write"],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": ["exiftool"]
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "writeSelected",
+        "title": "Write Metadata to Files...",
+        "category": "Metadata",
+        "defaultShortcut": null
+      },
+      {
+        "id": "exportCopies",
+        "title": "Export Copies with Metadata...",
+        "category": "Metadata"
+      },
+      {
+        "id": "inspectRawTags",
+        "title": "Inspect All Raw ExifTool Tags...",
+        "category": "Metadata",
+        "when": "selection.singleFile"
+      }
+    ],
+    "menus": {
+      "itemContext": [
+        {
+          "command": "writeSelected",
+          "group": "export",
+          "when": "selection.hasFiles"
+        },
+        {
+          "command": "exportCopies",
+          "group": "export",
+          "when": "selection.hasFiles"
+        }
+      ],
+      "folderContext": [
+        {
+          "command": "writeSelected",
+          "group": "export"
+        },
+        {
+          "command": "exportCopies",
+          "group": "export"
+        }
+      ],
+      "canvasItemContext": []
+    },
+    "panels": [
+      {
+        "id": "sync",
+        "slot": "metadataSidebar",
+        "title": "Embedded metadata",
+        "entry": "dist/sidebar.html",
+        "defaultHeight": 88,
+        "when": "selection.singleFile"
+      },
+      {
+        "id": "writeSelected",
+        "slot": "dialog",
+        "title": "Write Metadata to Files",
+        "entry": "dist/dialog.html",
+        "size": "medium"
+      },
+      {
+        "id": "exportCopies",
+        "slot": "dialog",
+        "title": "Export Copies with Metadata",
+        "entry": "dist/dialog.html",
+        "size": "medium"
+      },
+      {
+        "id": "inspectRawTags",
+        "slot": "dialog",
+        "title": "Raw ExifTool Tags",
+        "entry": "dist/inspector.html",
+        "size": "large"
+      }
+    ],
+    "settings": [
+      {
+        "key": "writeKeywords",
+        "type": "boolean",
+        "label": "Write tags to IPTC Keywords and XMP Subject",
+        "default": true
+      },
+      {
+        "key": "writeHierarchies",
+        "type": "boolean",
+        "label": "Write tag hierarchies (Lightroom and digiKam)",
+        "default": true
+      },
+      {
+        "key": "writeCreators",
+        "type": "boolean",
+        "label": "Write creators to Artist and Creator",
+        "default": true
+      },
+      {
+        "key": "writeDescription",
+        "type": "select",
+        "label": "Text written to Caption and ImageDescription",
+        "description": "The source caption is the caption the file had when it was imported.",
+        "default": "userFallbackSource",
+        "options": [
+          {
+            "value": "userFallbackSource",
+            "label": "Description (or the source caption when empty)"
+          },
+          {
+            "value": "user",
+            "label": "Description"
+          },
+          {
+            "value": "source",
+            "label": "Source caption"
+          }
+        ]
+      },
+      {
+        "key": "writeRating",
+        "type": "boolean",
+        "label": "Write the star rating to XMP Rating",
+        "default": true
+      },
+      {
+        "key": "writeSource",
+        "type": "boolean",
+        "label": "Write the source name to Photoshop Source",
+        "default": true
+      },
+      {
+        "key": "copyrightTemplate",
+        "type": "string",
+        "label": "Copyright notice (optional)",
+        "description": "Written to EXIF Copyright, IPTC CopyrightNotice and XMP Rights. Leave empty to keep the files' notices.",
+        "default": "",
+        "maxLength": 256
+      },
+      {
+        "key": "autoWriteOnEdit",
+        "type": "boolean",
+        "label": "Update the files after edits in refern",
+        "description": "Writes tags, creators, ratings and descriptions into the files in the background, about 2 seconds after each edit.",
+        "default": false
+      },
+      {
+        "key": "confirmInPlaceUnder20",
+        "type": "boolean",
+        "label": "Ask before writing into 20 or fewer files",
+        "description": "Writing into more than 20 files always asks first.",
+        "default": true
+      }
+    ]
+  }
+}

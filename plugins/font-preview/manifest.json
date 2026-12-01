@@ -1,0 +1,40 @@
+{
+  "id": "refern.font-preview",
+  "name": "Font Specimens",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "Specimen previews of TrueType, OpenType, WOFF and WOFF2 fonts, with a type tester, waterfall and glyph map.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "format",
+  "permissions": {
+    "scopes": [],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "contributes": {
+    "formats": [
+      {
+        "extensions": ["ttf", "otf", "woff", "woff2"],
+        "wasm": "decoder.wasm",
+        "categoryHint": "font",
+        "viewer": {
+          "entry": "viewer/index.html",
+          "maxFileBytes": 33554432
+        }
+      }
+    ],
+    "settings": [
+      {
+        "key": "sampleText",
+        "type": "string",
+        "label": "Sample text for font previews (empty uses a pangram)",
+        "default": "",
+        "maxLength": 200
+      }
+    ]
+  }
+}

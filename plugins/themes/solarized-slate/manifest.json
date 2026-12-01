@@ -1,0 +1,13 @@
+{
+  "id": "refern.theme-solarized-slate",
+  "name": "Solarized Slate",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "Low-glare Solarized tones, with a dark and a light palette that follow the app's Light/Dark setting.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "theme",
+  "themes": ["solarized-dark.json", "solarized-light.json"]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "yourname.app-plugin-starter",
+  "name": "App Plugin Starter",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Your Name",
+  "description": "Shows a summary of the selected items, and a small panel in the metadata sidebar. A starting point for your own refern app plugin.",
+  "homepage": null,
+  "fundingUrl": null,
+  "kind": "app",
+  "entry": "dist/index.html",
+  "permissions": {
+    "scopes": ["read"],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "summary",
+        "title": "Show Selection Summary...",
+        "category": "App Plugin Starter",
+        "defaultShortcut": null,
+        "when": "selection.nonEmpty"
+      }
+    ],
+    "menus": {
+      "itemContext": [
+        {
+          "command": "summary",
+          "group": "starter",
+          "when": "selection.nonEmpty"
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": "summary",
+        "slot": "dialog",
+        "title": "Selection Summary",
+        "entry": "dist/index.html",
+        "size": "medium"
+      },
+      {
+        "id": "details",
+        "slot": "metadataSidebar",
+        "title": "Starter Details",
+        "entry": "dist/sidebar.html",
+        "defaultHeight": 96,
+        "when": "selection.single"
+      }
+    ],
+    "settings": [
+      {
+        "key": "listLimit",
+        "type": "number",
+        "label": "Items to list in the summary",
+        "description": "The summary reads this many of the selected items.",
+        "default": 20,
+        "min": 5,
+        "max": 100,
+        "step": 5
+      }
+    ]
+  }
+}

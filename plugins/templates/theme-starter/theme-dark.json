@@ -1,0 +1,46 @@
+{
+  "id": "starter-night",
+  "name": "Starter Night",
+  "base": "dark",
+  "colors": {
+    "background": "22 24 29",
+    "surface": "30 33 40",
+    "surface-elevated": "38 42 50",
+    "surface-raised": "48 53 63",
+    "border": "56 61 72",
+    "shadow": "0 0 0",
+    "on-background": "236 238 243",
+    "on-surface": "236 238 243",
+    "muted": "166 172 186",
+    "primary": "122 162 247",
+    "on-primary": "22 24 29",
+    "secondary": "125 207 180",
+    "on-secondary": "22 24 29",
+    "accent": "224 175 104",
+    "on-accent": "22 24 29",
+    "neutral": "150 156 170",
+    "on-neutral": "22 24 29",
+    "info": "122 190 230",
+    "on-info": "22 24 29",
+    "success": "140 200 120",
+    "on-success": "22 24 29",
+    "warning": "230 190 90",
+    "on-warning": "22 24 29",
+    "danger": "240 128 128",
+    "on-danger": "22 24 29",
+    "favourite": "240 120 140",
+    "rating": "235 190 90",
+    "focus-ring": "122 162 247",
+    "drop": "122 162 247",
+    "drop-fill": "60 80 130"
+  },
+  "fonts": [
+    {
+      "role": "sans",
+      "family": "Schibsted Grotesk",
+      "file": "fonts/SchibstedGrotesk-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    }
+  ]
+}

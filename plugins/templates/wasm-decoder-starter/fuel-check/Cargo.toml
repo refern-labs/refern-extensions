@@ -1,0 +1,15 @@
+[package]
+name = "fuel-check"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+description = "Runs a refern format decoder with the host's fuel and memory limits"
+license = "MIT"
+publish = false
+
+# The Wasmtime version and features refern uses.
+[dependencies]
+wasmtime = { version = "41", default-features = false, features = ["cranelift", "runtime", "std"] }
+
+# A standalone tool: not part of the decoder crate.
+[workspace]

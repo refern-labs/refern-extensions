@@ -1,0 +1,5 @@
+/target
+/fuel-check/target
+# Built by `node build.mjs`.
+/decoder.wasm
+*.refernplugin

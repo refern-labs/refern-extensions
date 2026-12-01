@@ -1,0 +1,46 @@
+{
+  "id": "starter-day",
+  "name": "Starter Day",
+  "base": "light",
+  "colors": {
+    "background": "248 248 250",
+    "surface": "255 255 255",
+    "surface-elevated": "255 255 255",
+    "surface-raised": "240 241 245",
+    "border": "220 222 228",
+    "shadow": "20 24 33",
+    "on-background": "24 27 34",
+    "on-surface": "24 27 34",
+    "muted": "84 90 104",
+    "primary": "40 84 190",
+    "on-primary": "255 255 255",
+    "secondary": "16 110 94",
+    "on-secondary": "255 255 255",
+    "accent": "140 84 0",
+    "on-accent": "255 255 255",
+    "neutral": "84 90 104",
+    "on-neutral": "255 255 255",
+    "info": "16 96 156",
+    "on-info": "255 255 255",
+    "success": "36 112 46",
+    "on-success": "255 255 255",
+    "warning": "230 180 60",
+    "on-warning": "24 27 34",
+    "danger": "180 36 36",
+    "on-danger": "255 255 255",
+    "favourite": "200 50 90",
+    "rating": "200 140 0",
+    "focus-ring": "40 84 190",
+    "drop": "40 84 190",
+    "drop-fill": "200 215 245"
+  },
+  "fonts": [
+    {
+      "role": "sans",
+      "family": "Schibsted Grotesk",
+      "file": "fonts/SchibstedGrotesk-Regular.ttf",
+      "weight": 400,
+      "style": "normal"
+    }
+  ]
+}

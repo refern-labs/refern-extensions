@@ -1,0 +1,51 @@
+{
+  "id": "refern.pie-menu",
+  "name": "Pie Menu",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "A radial menu at the pointer: eight slices of app commands, tag and rating macros, or nested rings. Hold the shortcut, flick toward a slice and let go, or tap it and click or press 1 to 8.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "app",
+  "entry": "dist/configure.html",
+  "permissions": {
+    "scopes": ["read", "write", "organize"],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "radial",
+        "title": "Open Pie Menu",
+        "category": "Pie Menu",
+        "defaultShortcut": "Alt+Q"
+      },
+      {
+        "id": "configure",
+        "title": "Edit Pie Menu Slices...",
+        "category": "Pie Menu"
+      }
+    ],
+    "overlays": [
+      {
+        "id": "radial",
+        "entry": "dist/radial.html",
+        "width": 340,
+        "height": 340
+      }
+    ],
+    "panels": [
+      {
+        "id": "configure",
+        "slot": "dialog",
+        "title": "Pie Menu Slices",
+        "entry": "dist/configure.html",
+        "size": "large"
+      }
+    ]
+  }
+}

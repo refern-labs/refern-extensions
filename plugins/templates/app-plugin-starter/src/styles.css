@@ -1,0 +1,97 @@
+/*
+ * Layout for this plugin's pages. Colors come from the theme tokens refern
+ * sends to the frame: each `--color-*` value is an "R G B" triplet, so use
+ * it as rgb(var(--color-name)). The tokens follow the user's theme live.
+ * The refern controls bring their own styles (@refern/plugin-sdk/ui.css).
+ */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+p {
+  margin: 0;
+}
+
+body {
+  color: rgb(var(--color-on-background));
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 4px 16px 16px;
+}
+
+.sidebar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: rgb(var(--color-muted));
+}
+
+.error {
+  color: rgb(var(--color-danger));
+}
+
+.heading {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgb(var(--color-surface));
+}
+
+.list .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgb(var(--color-surface));
+}

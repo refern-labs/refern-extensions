@@ -1,0 +1,29 @@
+{
+  "name": "refern-plugin-pie-menu",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "validate": "refern-cli plugin validate .",
+    "pack": "refern-cli plugin pack ."
+  },
+  "dependencies": {
+    "@refern/plugin-sdk": "^0.1.0",
+    "@refern/sdk": "^0.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@refern/cli": "^0.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "esbuild": "^0.25.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.8.0"
+  }
+}

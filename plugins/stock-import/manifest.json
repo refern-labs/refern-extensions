@@ -1,0 +1,68 @@
+{
+  "id": "refern.stock-import",
+  "name": "Stock & Museum Archives",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "Search The Met Open Access, NASA, Unsplash and Pexels, and import original-size images with creator credits. The Met and NASA need no key.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "app",
+  "entry": "dist/search.html",
+  "permissions": {
+    "scopes": ["read", "write"],
+    "includeNsfw": false,
+    "network": [
+      "collectionapi.metmuseum.org",
+      "images.metmuseum.org",
+      "images-api.nasa.gov",
+      "images-assets.nasa.gov",
+      "api.unsplash.com",
+      "images.unsplash.com",
+      "api.pexels.com",
+      "images.pexels.com"
+    ],
+    "managedTools": []
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "searchDialog",
+        "title": "Search Stock & Museum Archives...",
+        "category": "Import"
+      }
+    ],
+    "panels": [
+      {
+        "id": "searchDialog",
+        "slot": "dialog",
+        "title": "Search open archives",
+        "entry": "dist/search.html",
+        "size": "large"
+      }
+    ],
+    "importSources": [
+      {
+        "id": "stock",
+        "title": "Stock & Museum Archives",
+        "subtitle": "Unsplash, Pexels, Met Open Access, NASA",
+        "panel": "searchDialog"
+      }
+    ],
+    "settings": [
+      {
+        "key": "unsplashAccessKey",
+        "type": "secret",
+        "label": "Unsplash access key",
+        "description": "Free from unsplash.com/developers (create an app, copy its Access Key). Turns on Unsplash search."
+      },
+      {
+        "key": "pexelsApiKey",
+        "type": "secret",
+        "label": "Pexels API key",
+        "description": "Free from pexels.com/api. Turns on Pexels search."
+      }
+    ]
+  }
+}

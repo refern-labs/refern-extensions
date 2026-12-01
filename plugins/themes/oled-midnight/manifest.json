@@ -1,0 +1,13 @@
+{
+  "id": "refern.theme-oled-midnight",
+  "name": "OLED Midnight",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "A true-black dark theme for OLED screens and dim rooms, with soft periwinkle accents.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "theme",
+  "themes": ["theme.json"]
+}

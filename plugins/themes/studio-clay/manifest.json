@@ -1,0 +1,13 @@
+{
+  "id": "refern.theme-studio-clay",
+  "name": "Studio Clay",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "A warm charcoal dark theme with terracotta accents, easy on the eyes beside paintings and sketches.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "theme",
+  "themes": ["theme.json"]
+}

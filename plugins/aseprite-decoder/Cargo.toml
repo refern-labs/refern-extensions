@@ -1,0 +1,25 @@
+﻿[package]
+name = "refern-aseprite-decoder"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.90"
+description = "refern Tier 3 format decoder: Aseprite sprites and Adobe Swatch Exchange palettes"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Standalone Cargo workspace.
+[workspace]

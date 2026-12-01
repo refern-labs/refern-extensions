@@ -1,0 +1,11 @@
+{
+  "title": "Extensions",
+  "pages": [
+    "index",
+    "quickstart",
+    "manifest",
+    "sdk-and-cli",
+    "security-model",
+    "llms-full"
+  ]
+}

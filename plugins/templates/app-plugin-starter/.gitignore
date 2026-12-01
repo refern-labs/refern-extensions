@@ -1,0 +1,4 @@
+node_modules
+# Built by `npm run build`. manifest.json names dist/*.html.
+dist
+*.refernplugin

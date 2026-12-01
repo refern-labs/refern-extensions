@@ -1,0 +1,27 @@
+﻿[package]
+name = "refern-font-preview"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.90"
+description = "refern Tier 3 format decoder: font specimen previews"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+ab_glyph = "0.2.32"
+ttf-parser = "0.25"
+wuff = "0.2.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Standalone Cargo workspace.
+[workspace]

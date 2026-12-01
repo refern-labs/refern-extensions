@@ -1,0 +1,13 @@
+{
+  "id": "yourname.theme-starter",
+  "name": "Starter Theme",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Your Name",
+  "description": "A dark and a light palette with a custom font. A starting point for your own refern theme.",
+  "homepage": null,
+  "fundingUrl": null,
+  "kind": "theme",
+  "themes": ["theme-dark.json", "theme-light.json"]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "refern.reverse-image-search",
+  "name": "Reverse Image Search",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "Find the source and a higher-resolution copy of an image with SauceNAO, IQDB, ascii2d and trace.moe, compare sizes, and import the better file linked to the one you have.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "app",
+  "entry": "dist/search.html",
+  "permissions": {
+    "scopes": ["read", "write"],
+    "includeNsfw": false,
+    "network": [
+      "saucenao.com",
+      "iqdb.org",
+      "ascii2d.net",
+      "api.trace.moe",
+      "danbooru.donmai.us",
+      "yande.re",
+      "konachan.com"
+    ],
+    "managedTools": []
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "search",
+        "title": "Find Higher-Res / Source...",
+        "category": "Reverse Image Search",
+        "when": "selection.single && selection.hasImages"
+      },
+      {
+        "id": "browser",
+        "title": "Search Web Address in Lens / TinEye / SauceNAO...",
+        "category": "Reverse Image Search",
+        "when": "selection.single"
+      }
+    ],
+    "menus": {
+      "itemContext": [
+        {
+          "command": "search",
+          "group": "search",
+          "when": "selection.single && selection.hasImages"
+        },
+        {
+          "command": "browser",
+          "group": "search",
+          "when": "selection.single"
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": "search",
+        "slot": "dialog",
+        "title": "Find Higher-Res / Source",
+        "entry": "dist/search.html",
+        "size": "large"
+      },
+      {
+        "id": "browser",
+        "slot": "dialog",
+        "title": "Search Web Address",
+        "entry": "dist/browser.html",
+        "size": "small"
+      }
+    ],
+    "importSources": [
+      {
+        "id": "reverse-search",
+        "title": "Reverse Image Search",
+        "subtitle": "Find a higher-resolution copy of the selected image",
+        "panel": "search"
+      }
+    ],
+    "settings": [
+      {
+        "key": "saucenaoApiKey",
+        "type": "secret",
+        "label": "SauceNAO API key",
+        "description": "Optional. Raises SauceNAO's daily search limit. Kept in this computer's credential store."
+      },
+      {
+        "key": "minSimilarity",
+        "type": "number",
+        "label": "Hide matches below this similarity (%)",
+        "default": 60,
+        "min": 0,
+        "max": 100,
+        "step": 5
+      }
+    ]
+  }
+}
