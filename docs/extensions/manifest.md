@@ -80,7 +80,7 @@ loads.
 | `apiVersion`    | number                           | yes             | Exactly `1`.                                                                                                                               |
 | `minAppVersion` | string                           | no              | The oldest refern version the extension needs, same format as `version`. refern refuses to install it on an older version (`app_too_old`). |
 | `author`        | string                           | no              | 1 to 80 characters.                                                                                                                        |
-| `description`   | string                           | no              | 1 to 400 characters. Shown in Settings > Extensions and the install confirm.                                                               |
+| `description`   | string                           | no              | 1 to 400 characters. Shown in Extensions and the install confirm.                                                               |
 | `homepage`      | string or `null`                 | no              | An `https://` address.                                                                                                                     |
 | `fundingUrl`    | string or `null`                 | no              | An `https://` address.                                                                                                                     |
 | `kind`          | `"app"`, `"theme"` or `"format"` | yes             | The tier. It decides which other keys are allowed.                                                                                         |
@@ -128,7 +128,7 @@ What each scope allows:
 | `organize` | Rename, move, copy and trash files; edit and delete tags and creators; change smart folders and tag structures.      |
 
 The user sees every permission before an extension installs, and can turn
-an extension off at any time in **Settings > Extensions**. Ask for the
+an extension off at any time in **Extensions**. Ask for the
 fewest scopes you need: refern refuses a call outside the granted scopes
 with `scope_required` or `forbidden`.
 
@@ -269,7 +269,7 @@ decoder.
 
 ### `settings` (at most 64)
 
-Declarative settings that refern shows in **Settings > Extensions** under
+Declarative settings that refern shows in **Extensions** under
 the extension. Read them with `refern.settings.getAll()`; refern sends
 `settings.changed` when the user changes one. A format plugin's decoder gets
 them as JSON in `cfg`.
@@ -344,17 +344,25 @@ A theme package (`kind: "theme"`) holds only `id`, `name`, `version`,
       "weight": 400,
       "style": "normal"
     }
-  ]
+  ],
+  "backgroundImage": {
+    "file": "images/ocean-night.webp",
+    "opacity": 0.5,
+    "blur": 0,
+    "fit": "cover",
+    "position": "center"
+  }
 }
 ```
 
-| Key      | Rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`     | 1 to 64 of `a-z 0-9 . _ -`, starting with a letter or digit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `name`   | 1 to 64 characters, no control characters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `base`   | `"light"` or `"dark"`: the built-in palette it starts from. Give at most one file of each base: refern uses the first one of each and shows the one that matches the Light/Dark setting.                                                                                                                                                                                                                                                                                                                                        |
-| `colors` | Token to `"R G B"` (three integers 0 to 255, one space apart). Tokens: `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `danger`, `favourite`, `rating`, `focus-ring`, `drop`, `drop-fill`, `background`, `surface`, `surface-elevated`, `surface-raised`, `border`, `shadow`, `on-primary`, `on-secondary`, `on-accent`, `on-neutral`, `on-background`, `muted`, `on-surface`, `on-danger`, `on-warning`, `on-info`, `on-success`. Required: `background`, `surface`, `on-background`, `on-surface`. |
-| `fonts`  | Optional, at most 2, one per `role` (`"sans"`, `"serif"`). `family`: 1 to 64 of letters, digits, spaces, `_`, `-`. `file`: a `.ttf`, `.otf`, `.woff` or `.woff2` path from the top of the package. `weight` 1 to 1000; `style` `"normal"` or `"italic"`.                                                                                                                                                                                                                                                                        |
+| Key               | Rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`              | 1 to 64 of `a-z 0-9 . _ -`, starting with a letter or digit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `name`            | 1 to 64 characters, no control characters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `base`            | `"light"` or `"dark"`: the built-in palette it starts from. Give at most one file of each base: refern uses the first one of each and shows the one that matches the Light/Dark setting.                                                                                                                                                                                                                                                                                                                                        |
+| `colors`          | Token to `"R G B"` (three integers 0 to 255, one space apart). Tokens: `primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `danger`, `favourite`, `rating`, `focus-ring`, `drop`, `drop-fill`, `background`, `surface`, `surface-elevated`, `surface-raised`, `border`, `shadow`, `on-primary`, `on-secondary`, `on-accent`, `on-neutral`, `on-background`, `muted`, `on-surface`, `on-danger`, `on-warning`, `on-info`, `on-success`. Required: `background`, `surface`, `on-background`, `on-surface`. |
+| `fonts`           | Optional, at most 2, one per `role` (`"sans"`, `"serif"`). `family`: 1 to 64 of letters, digits, spaces, `_`, `-`. `file`: a `.ttf`, `.otf`, `.woff` or `.woff2` path from the top of the package. `weight` 1 to 1000; `style` `"normal"` or `"italic"`.                                                                                                                                                                                                                                                                        |
+| `backgroundImage` | Optional shell frame backdrop (rendered behind docked bars and sidebars; the main content viewport stays opaque `surface`). `file`: a relative `.png`, `.jpg`, `.jpeg`, `.webp` or `.avif` path inside the package (at most 16 MiB). Optional `opacity` (`0.05` to `1`, default `0.45`), `blur` (`0` to `64` pixels, default `0`), `fit` (`"cover"`, `"contain"` or `"repeat"`, default `"cover"`), and `position` (`"center"`, `"top"`, `"bottom"`, `"left"` or `"right"`, default `"center"`).                                |
 
 Contrast: `on-background` on `background` and `on-surface` on `surface` must
 reach WCAG AA, 4.5:1 (an error below). `muted` on both is a warning below
@@ -383,7 +391,7 @@ It refuses links, paths outside the folder, unsafe file names, more than
 deterministic (sorted entries, fixed time stamps): the same files give the
 same SHA-256, which the command prints.
 
-People install a package with **Settings > Extensions > Install from
+People install a package with **Extensions > Install from
 File...** (themes also from **Settings > General > Custom Theme**). refern
 shows what it asks for first. A developer folder (**Load Developer
 Folder...**) is loaded in place, and refern serves from it only

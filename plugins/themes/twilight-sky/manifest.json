@@ -1,0 +1,13 @@
+{
+  "id": "refern.theme-twilight-sky",
+  "name": "Twilight Sky",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.12.0",
+  "author": "Refern Labs",
+  "description": "Dusk slate and warm sunset tones framed by a twilight sky shell backdrop, with dark and light palettes.",
+  "homepage": "https://github.com/refern-labs/refern-extensions",
+  "fundingUrl": null,
+  "kind": "theme",
+  "themes": ["twilight-dark.json", "twilight-light.json"]
+}

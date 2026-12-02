@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Build refern extensions"
 description: "Themes, app plugins and file format decoders for refern: how the three tiers work, which to choose, working templates, and prompts for AI coding agents."
 ---
@@ -7,7 +7,7 @@ description: "Themes, app plugins and file format decoders for refern: how the t
 
 refern extensions add themes, tools and file formats to the app. There are
 three tiers. Each one is a folder with a `manifest.json`, packed into one
-`.refernplugin` file that people install in **Settings > Extensions**.
+`.refernplugin` file that people install in **Extensions**.
 
 | Tier | `kind`   | You write                              | It can                                                                                                                                             | Template               |
 | ---- | -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -77,7 +77,7 @@ context menu that finds similar images and tags them 'similar'">.
    bundled files.
 3. Run: npm install, npm run typecheck, npm run build, npm run validate.
    Fix every error until all four pass.
-4. Tell me how to load the folder in refern (Settings > Extensions > Load
+4. Tell me how to load the folder in refern (Extensions > Load
    Developer Folder...), how to try the feature, and how to reload after a
    change.
 ```
@@ -120,7 +120,7 @@ npx @refern/cli plugin init my-plugin --template app   # or theme, wasm-format
 
 ## What you need
 
-- refern with **Settings > Extensions** (refern 1.13 or later).
+- refern with **Extensions** (refern 1.13 or later).
 - Node 20 or later, for `refern-cli` and app plugins.
 - Rust 1.90 or later with the `wasm32-unknown-unknown` target, for format
   decoders.

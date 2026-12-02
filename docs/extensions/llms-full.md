@@ -33,7 +33,7 @@ commands listed here.
 - Verify before you finish: `refern-cli plugin validate .` must print
   `<id> <version> is valid.` (or `is valid (N warning(s)).`); app plugins must typecheck and build;
   decoders must pass `node check-decoder.mjs`.
-- The user loads the folder in refern with **Settings > Extensions > Load
+- The user loads the folder in refern with **Extensions > Load
   Developer Folder...**.
 
 ## 1. Templates
@@ -121,7 +121,7 @@ interface AppOrFormat extends Base {
       viewer?: { entry: string; maxFileBytes?: number };
     }[];
     settings?: {
-      // <= 64; shown in Settings > Extensions
+      // <= 64; shown in Extensions
       key: string; // /^[A-Za-z][A-Za-z0-9_]{0,63}$/
       type: "boolean" | "string" | "number" | "select" | "secret";
       label: string; // 1..120
@@ -254,6 +254,12 @@ on-surface`.
 - `fonts`: <= 2, one per role `"sans"|"serif"`; family `/^[A-Za-z0-9][A-Za-z0-9 _-]{0,63}$/`;
   file `.ttf|.otf|.woff|.woff2` from the package top; keep theme files at
   the package top.
+- `backgroundImage`: optional `{ file, opacity?, blur?, fit?, position? }` for
+  the outer window shell frame (main content area stays opaque `surface`).
+  `file` `/^[A-Za-z0-9_-][A-Za-z0-9._/-]{0,127}\.(png|jpe?g|webp|avif)$/i`
+  (<= 16 MiB); `opacity` `0.05..1` (default `0.45`); `blur` `0..64` (default
+  `0`); `fit` `"cover"|"contain"|"repeat"`; `position`
+  `"center"|"top"|"bottom"|"left"|"right"`.
 
 ## 5. `@refern/plugin-sdk` API
 
@@ -531,7 +537,7 @@ Decoder: `node build.mjs` (cargo build + copy to `decoder.wasm`),
 
 ## 11. Load, reload, troubleshoot
 
-- Load: **Settings > Extensions > Load Developer Folder...** (the folder
+- Load: **Extensions > Load Developer Folder...** (the folder
   with `manifest.json`). Install a package: **Install from File...**.
   Themes: choose in **Settings > General > Custom Theme**.
 - Reload: code/CSS -> reopen the dialog (sidebar: select another item and

@@ -24,7 +24,7 @@ by path, or reach the network or this computer directly.
   list of atoms, never evaluated as code).
 - **The user decides.** refern shows the scopes, network hosts and managed
   tools an extension asks for before it installs, and the user can turn it
-  off at any time in **Settings > Extensions**. A turned-off extension's
+  off at any time in **Extensions**. A turned-off extension's
   frames get no more answers at once.
 - **The registry kill list** can block an extension id, a version or a
   package SHA-256. Packages are deterministic ZIP files, so a SHA-256 names

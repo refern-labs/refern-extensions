@@ -75,12 +75,20 @@ function rpc(method, params) {
   );
 }
 function applyTheme(message) {
-  if (message.dataTheme === "dark" || message.dataTheme === "light")
+  if (message.dataTheme === "dark" || message.dataTheme === "light") {
     document.documentElement.dataset.theme = message.dataTheme;
+    document.documentElement.style.colorScheme = message.dataTheme;
+  }
   if (message.themeTokens && typeof message.themeTokens === "object")
     for (const [key, value] of Object.entries(message.themeTokens))
       if (key.startsWith("--") && typeof value === "string")
         document.documentElement.style.setProperty(key, value);
+}
+let paintedSent = false;
+function notifyPainted() {
+  if (paintedSent || parent === window) return;
+  paintedSent = true;
+  parent.postMessage({ type: "refern:painted" }, "*");
 }
 addEventListener("message", (event) => {
   if (event.source !== parent || parent === window) return;
@@ -88,7 +96,11 @@ addEventListener("message", (event) => {
   if (!message || typeof message !== "object") return;
   if (message.type === "refern:init" || message.type === "refern:theme")
     applyTheme(message);
-  if (message.type === "refern:init") initialized();
+  if (message.type === "refern:init") {
+    initialized();
+    requestAnimationFrame(() => setTimeout(notifyPainted, 0));
+    setTimeout(notifyPainted, 48);
+  }
   const call = pending.get(message.id);
   if (
     call &&

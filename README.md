@@ -8,11 +8,11 @@ Official starter templates, first-party reference extensions, and developer guid
 
 ## Starter templates (`plugins/templates/`)
 
-Copy a template folder, build it, and load it in refern with **Settings > Extensions > Load Developer Folder...**. Each template includes a `README.md` and an `AGENTS.md` for AI coding agents.
+Copy a template folder, build it, and load it in refern with **Extensions > Load Developer Folder...**. Each template includes a `README.md` and an `AGENTS.md` for AI coding agents.
 
 | Template | Tier | Description |
 | --- | --- | --- |
-| [`plugins/templates/theme-starter`](./plugins/templates/theme-starter) | 1 (`theme`) | Dark and light `"R G B"` palettes plus an optional font. No code. |
+| [`plugins/templates/theme-starter`](./plugins/templates/theme-starter) | 1 (`theme`) | Dark and light `"R G B"` palettes plus optional fonts and shell `backgroundImage`. No code. |
 | [`plugins/templates/app-plugin-starter`](./plugins/templates/app-plugin-starter) | 2 (`app`) | TypeScript, React, and Vite using `@refern/plugin-sdk` and `@refern/plugin-sdk/ui`. |
 | [`plugins/templates/wasm-decoder-starter`](./plugins/templates/wasm-decoder-starter) | 3 (`format`) | Rust compiled to WebAssembly: thumbnails for QOI images (`.qoi`). |
 
@@ -28,7 +28,7 @@ refern's built-in extensions use the exact same public SDK, manifest schema, and
 
 | Extension | Tier | Demonstrates |
 | --- | --- | --- |
-| [`plugins/themes/`](./plugins/themes) | 1 | `studio-clay`, `oled-midnight`, `daylight-paper`, and `solarized-slate` (light + dark in one package). |
+| [`plugins/themes/`](./plugins/themes) | 1 | `studio-clay`, `oled-midnight`, `daylight-paper`, `solarized-slate`, and `twilight-sky` (shell `backgroundImage` + light/dark palettes). |
 | [`plugins/exiftool-writer`](./plugins/exiftool-writer) | 2 | Metadata sidebar panel, multi-page dialogs, settings, item/folder menus, Managed ExifTool (`tools.exiftool.*`). |
 | [`plugins/pie-menu`](./plugins/pie-menu) | 2 | Radial overlay at the pointer with a default shortcut, `commands.list` / `commands.execute`, `refern.storage`. |
 | [`plugins/reverse-image-search`](./plugins/reverse-image-search) | 2 | `net.fetch` allowlists, OS keychain secrets (`settings.getSecret`), thumbnail bytes, `links.add`, `changes.undo`. |

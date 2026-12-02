@@ -67,4 +67,26 @@ To keep refern's own fonts, delete the `fonts` list from both theme files
 and delete the `fonts/` folder. Ship only fonts whose license allows it, and
 keep the license file next to the font.
 
+## Optional shell background image
+
+Each theme JSON file may also set `backgroundImage` to draw an image behind the
+outer window frame (top bar, sidebars and frame gutter) while keeping the main
+content viewport solid `surface`:
+
+```json
+"backgroundImage": {
+  "file": "images/backdrop.webp",
+  "opacity": 0.5,
+  "blur": 0,
+  "fit": "cover",
+  "position": "center"
+}
+```
+
+`file` must be a relative `.png`, `.jpg`, `.jpeg`, `.webp` or `.avif` path
+inside the package (at most 16 MiB). `opacity` is `0.05` to `1` (default
+`0.45`), `blur` is `0` to `64` pixels (default `0`), `fit` is `"cover"`,
+`"contain"` or `"repeat"`, and `position` is `"center"`, `"top"`, `"bottom"`,
+`"left"` or `"right"`.
+
 More: the refern extension docs, "Themes" in the manifest reference.

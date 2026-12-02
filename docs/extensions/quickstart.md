@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Quickstart"
 description: "Build, load and change your first refern extension in about five minutes with a developer folder, then pack it to share. Includes steps for AI coding agents."
 ---
@@ -23,7 +23,7 @@ npm run build        # writes dist/index.html and dist/sidebar.html
 
 ## 2. Load it as a developer folder
 
-1. In refern, open **Settings > Extensions**.
+1. In refern, open **Extensions**.
 2. Select **Load Developer Folder...** and choose the folder that holds
    `manifest.json`.
 3. refern shows what the extension may do (here: read your library). Select
@@ -40,7 +40,7 @@ never pack or install again while you work.
    tags.
 2. Select one item and open the metadata sidebar. The **Starter Details**
    panel at the end shows its thumbnail, size and tags.
-3. In **Settings > Extensions**, the extension has a setting, **Items to
+3. In **Extensions**, the extension has a setting, **Items to
    list in the summary**. Change it and open the dialog again.
 4. In **Settings > Shortcuts > Extensions and tools**, give **Show
    Selection Summary...** a key.
@@ -56,7 +56,7 @@ npm run dev          # rebuilds dist/ each time you save
 | You changed                                          | To see it                                                                                                                                                                       |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Code, HTML or CSS (anything in `dist/`)              | Close and open the dialog again. For a sidebar panel, select another item and back.                                                                                             |
-| `manifest.json` (commands, panels, scopes, settings) | Turn the extension off and on in **Settings > Extensions**, or select **Load Developer Folder...** again.                                                                       |
+| `manifest.json` (commands, panels, scopes, settings) | Turn the extension off and on in **Extensions**, or select **Load Developer Folder...** again.                                                                       |
 | A theme file (Tier 1)                                | In **Settings > General > Custom Theme**, choose **Built-in**, then your theme again.                                                                                           |
 | `decoder.wasm` (Tier 3)                              | Select **Load Developer Folder...** again (or turn it off and on). New files get the new decoder; to redo files it already previewed, raise `version` in `manifest.json` first. |
 
@@ -84,7 +84,7 @@ npm run build
 npm run pack         # writes yourname.color-tools-0.1.0.refernplugin
 ```
 
-Others install that file with **Settings > Extensions > Install from
+Others install that file with **Extensions > Install from
 File...**. Raise `version` in `manifest.json` for each new release.
 
 ## Theme and decoder in brief
