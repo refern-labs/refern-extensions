@@ -1,0 +1,34 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.launch-check",
+  "repo": "refern-labs/refern-extensions",
+  "owners": [
+    "jaks024"
+  ],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.launch-check-v1.0.0/refern.launch-check-1.0.0.refernplugin",
+  "sha256": "5544197cccfb77c5db95fe3ad03559b2984b64cb4373033940cda5a44492ba7b",
+  "bytes": 52032,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": [],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T22:28:40Z",
+  "notes": "A test release for the launch check of the directory workflows. It will be deleted after the test. Do not install it.",
+  "categories": [
+    "themes"
+  ],
+  "tags": [
+    "test"
+  ],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "createdAt": "2026-12-04T22:28:56Z",
+  "versions": []
+}
