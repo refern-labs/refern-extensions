@@ -106,7 +106,7 @@ jobs:
           node-version: 22
       - name: Install refern-cli
         working-directory: base
-        run: npm install --no-audit --no-fund --ignore-scripts
+        run: npm ci --no-audit --no-fund --ignore-scripts
       - name: List the changed files
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

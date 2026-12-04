@@ -55,7 +55,7 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund --ignore-scripts
+      - run: npm ci --no-audit --no-fund --ignore-scripts
       - name: Build the index
         id: build
         # Exit 2: an extension failed and was left out. Publish the rest (the
