@@ -207,6 +207,6 @@ Response times:
 | Other reports (impersonation, copyright, adult content, spam) | Within 7 days.                                                          |
 
 refern tells the owners in the registry pull request or by an issue in
-your repository. To appeal a block or a removal, email refern support (the
-address is on [refern.app](https://www.refern.app)) with the ID and what
+your repository. To appeal a block or a removal, email refern at the address
+on the [contact page](https://www.refern.app/contact), with the ID and what
 changed.

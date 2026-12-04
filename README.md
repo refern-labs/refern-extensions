@@ -150,6 +150,10 @@ Settings:
   Validate workflow has no secrets, so it never scans.
 - The repository variable `REFERN_APP_VERSION`, when set, is the newest
   refern version a `minAppVersion` may name.
+- Allow `pull_request_target` for the Validate workflow. GitHub blocks that
+  event on a public repository by default, and Validate then does not start
+  (`startup_failure`). Add a repository Actions policy that allows it for
+  `.github/workflows/validate.yml` only (Settings, Actions, General).
 - Branch protection or a ruleset on `main`: require the Validate check
   (the job `check`), allow automatic merge, and turn on "Dismiss stale pull
   request approvals when new commits are pushed" and "Require approval of

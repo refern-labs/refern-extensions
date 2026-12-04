@@ -94,8 +94,8 @@ extension. How to submit: [Publish to the extension directory](./publishing.md).
   listed again). The reason and the date are public in the registry.
 - Malicious code, stolen data or a hijacked release: refern blocks the same
   day, then checks. Other reports: refern answers within 7 days.
-- To appeal, email refern support (the address is on
-  [refern.app](https://www.refern.app)) with the ID and what changed.
+- To appeal, email refern at the address on the
+  [contact page](https://www.refern.app/contact), with the ID and what changed.
 
 refern may change this policy. A change applies to new versions from the
 date it is published in this repository.
