@@ -1,3 +1,9 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "id": "refern.launch-check",
+      "reason": "Launch test of the directory workflows.",
+      "date": "2026-12-04"
+    }
+  ]
 }
