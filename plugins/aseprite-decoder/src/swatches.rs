@@ -2,7 +2,7 @@
 
 use crate::abi::{Fail, Image};
 
-/// The plan shows up to 64 swatches (8 x 8); the viewer shows them all.
+/// Up to 64 swatches (8 x 8); the viewer shows them all.
 const MAX_SWATCHES: usize = 64;
 const COLUMNS: usize = 8;
 // The card layout before it is scaled to fit `max_edge`.

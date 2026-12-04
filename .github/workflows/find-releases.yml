@@ -1,0 +1,50 @@
+# Finds new GitHub releases of listed extensions every 3 hours and opens a
+# version-bump pull request for each. A bump merges on its own only when the
+# checks pass, the permissions did not grow and the release is in the pinned
+# repository. The pull requests are opened with the registry
+# bot's token (a GitHub App), because a pull request opened with the
+# workflow's own token does not start the Validate workflow.
+name: Find releases
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Only this extension ID (empty for all)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: find-releases
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: registry-bot
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Get the registry bot token
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.REGISTRY_BOT_APP_ID }}
+          private-key: ${{ secrets.REGISTRY_BOT_PRIVATE_KEY }}
+      - name: Find releases and open pull requests
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token }}
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+          ONLY: ${{ inputs.id }}
+        run: node scripts/find-releases.mjs --registry registry ${ONLY:+--only "$ONLY"}

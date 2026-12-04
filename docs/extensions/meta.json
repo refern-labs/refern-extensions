@@ -6,6 +6,8 @@
     "manifest",
     "sdk-and-cli",
     "security-model",
+    "publishing",
+    "developer-policy",
     "llms-full"
   ]
 }

@@ -1,25 +1,27 @@
 {
+  // Self-contained (no "extends"), so it works in the public repository too.
   "compilerOptions": {
     "target": "ES2022",
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "strict": true,
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "strict": true,
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "noEmit": true,
-    "skipLibCheck": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"],
+    // build.mjs bundles the SDK from its sources, so no built packages are
+    // needed; these paths point at the same sources.
+    "paths": {
+      "@refern/plugin-sdk": ["../../packages/plugin-sdk/src/index.ts"],
+      "@refern/plugin-sdk/ui": ["../../packages/plugin-sdk/src/ui/index.ts"],
+      "@refern/sdk/types": ["../../packages/sdk/src/types.ts"]
+    }
   },
-  "include": [
-    "src",
-    "test"
-  ]
+  "include": ["src", "test", "build.mjs"]
 }

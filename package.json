@@ -1,0 +1,18 @@
+{
+  "name": "refern-extensions-registry",
+  "private": true,
+  "description": "The refern extension directory: registry checks, index build and publish. See README.md.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check-entry": "refern-cli plugin check-entry",
+    "build-index": "node scripts/build-index.mjs --registry registry --out build",
+    "find-releases": "node scripts/find-releases.mjs --registry registry --dry-run"
+  },
+  "devDependencies": {
+    "@refern/cli": "0.3.0"
+  }
+}

@@ -1,8 +1,8 @@
 # ExifTool Metadata Writer (`refern.exiftool-writer`)
 
 The first-party extension that writes refern's metadata into files with the
-host-mediated ExifTool ([Security model](../../docs/extensions/security-model.md)). It never runs a program or sees a path: it names
-items and fields, and the host does the rest.
+ExifTool that refern manages. It never runs a program or sees a path: it
+names items and fields, and refern does the rest.
 
 | Surface                                                                                                                             | Page             | What it does                                                                                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,14 +13,16 @@ items and fields, and the host does the rest.
 Writes go in batches of 10 files, so progress moves and **Stop** ends the run
 after the current batch. Writing into more than 20 files always asks first;
 20 or fewer ask until the user ticks "Don't ask again" (kept in the plugin's
-storage) or turns off `confirmInPlaceUnder20`. `autoWriteOnEdit` runs in the
-host , not in these pages.
+storage) or turns off `confirmInPlaceUnder20`. `autoWriteOnEdit` runs in
+refern itself, not in these pages.
 
 ## Build
 
 ```sh
-npm install
-npm run typecheck
-npm run build
-npm run validate
+node plugins/exiftool-writer/build.mjs                 # dist/ (not committed)
+npx tsc -p plugins/exiftool-writer/tsconfig.json       # type check
 ```
+
+In the refern repository the build compiles `@refern/plugin-sdk` from its
+sources. Elsewhere it uses the published package: run `npm install` in
+this folder first. Either way it takes `ui.css` from the SDK's own build.

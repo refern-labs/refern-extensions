@@ -4,3 +4,4 @@ target/
 *.wasm
 *.refernplugin
 .DS_Store
+/build/

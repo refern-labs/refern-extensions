@@ -62,9 +62,10 @@ npx @refern/cli plugin pack .
 3. Replace `selfTest` in `check-decoder.mjs` with real and broken files of
    the format. Run `node build.mjs && node check-decoder.mjs` until it
    passes.
-4. Tell the user to load this folder with **Settings > Extensions > Load
-   Developer Folder...** in refern, and to load it again after each rebuild.
+4. Tell the user to load this folder with **Load Developer Folder...** on refern's **Extensions** page, and to load it again after each rebuild.
 
 Reference implementations: `plugins/aseprite-decoder` (pixel art, a viewer)
-and `plugins/font-preview` (settings, a viewer) in the refern repository.
-Full reference: `docs/extensions/llms-full.md`.
+and `plugins/font-preview` (settings, a viewer) in
+https://github.com/refern-labs/refern-extensions.
+Full reference: https://www.refern.app/docs/extensions/llms-full (the
+decoder ABI: https://www.refern.app/docs/extensions/sdk-and-cli#format-decoder-abi).

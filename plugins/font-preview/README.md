@@ -1,15 +1,44 @@
-﻿# Font Specimen Preview (`refern.font-preview`)
+# Font Specimens
 
-A Tier 3 WebAssembly format decoder that renders specimen thumbnails for `.ttf`, `.otf`, and `.woff` fonts, with plugin settings passed through `cfg` and an interactive specimen viewer page (`viewer/index.html`).
+See your font files as specimen cards in your refern library, and try them
+out in a type tester, a waterfall and a glyph map.
 
-## Build and validate
+## What it does
 
-Requires Rust 1.90+ with `wasm32-unknown-unknown` and Node 20+:
+- **Thumbnails** for `.ttf`, `.otf`, `.woff` and `.woff2` files: the family
+  and style, the number of glyphs, a large sample, a pangram at three sizes,
+  and the alphabet, digits and symbols. A font for Cyrillic, Greek,
+  Japanese, Chinese or Korean shows a sample in that script.
+- **Viewer:** open a font to type your own text, change the size (12 to
+  200 px) and the tracking, move the axes of a variable font, see a
+  waterfall of sizes, and browse up to 3,000 glyphs. Click a glyph to copy
+  it.
+
+## How to use it
+
+It is on by default. Add font files to your library and their specimen
+cards appear. Double-click one to open the viewer. To change the sample
+text on the thumbnails, open its details on the Extensions page and fill in
+**Sample text for font previews**.
+
+## What it can access
+
+Only the file you look at. refern hands it the bytes of one font file at a
+time, and it gives back a picture. It cannot read or change your library,
+and it cannot use the network. It does not install fonts on your computer.
+
+## Limits
+
+- Font collections (`.ttc`) are not supported.
+- The viewer opens files up to 32 MB.
+
+## Build
+
+Needs Rust 1.90 or later. From this folder:
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo build --release --target wasm32-unknown-unknown
+cargo build --release --locked --target wasm32-unknown-unknown
 cp target/wasm32-unknown-unknown/release/refern_font_preview.wasm decoder.wasm
-npx @refern/cli plugin validate .
-npx @refern/cli plugin pack .
+npx @refern/cli plugin pack .     # writes <id>-<version>.refernplugin
 ```

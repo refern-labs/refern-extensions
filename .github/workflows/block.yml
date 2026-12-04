@@ -1,0 +1,98 @@
+# Blocks an extension (kill list) or removes a listing, commits the change
+# to main, and publishes the index at once. The app turns a blocked
+# extension off at its next index read: at start and every 24 hours.
+# Run by a maintainer from the Actions tab. The registry bot must be allowed
+# to push to main past branch protection.
+name: Block
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Extension ID
+        type: string
+        required: true
+      action:
+        description: "block: kill list; remove: delist and retire the ID; both"
+        type: choice
+        options: [block, remove, both]
+        default: block
+      versions:
+        description: Versions to block, comma separated (empty with no hashes blocks every version)
+        type: string
+        default: ""
+      sha256:
+        description: Package SHA-256 hashes to block, comma separated
+        type: string
+        default: ""
+      reason:
+        description: The reason, shown to users
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: block
+  cancel-in-progress: false
+
+jobs:
+  block:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: registry-bot
+    steps:
+      - name: Get the registry bot token
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.REGISTRY_BOT_APP_ID }}
+          private-key: ${{ secrets.REGISTRY_BOT_PRIVATE_KEY }}
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          token: ${{ steps.bot.outputs.token }}
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Update the registry
+        env:
+          ID: ${{ inputs.id }}
+          ACTION: ${{ inputs.action }}
+          VERSIONS: ${{ inputs.versions }}
+          HASHES: ${{ inputs.sha256 }}
+          REASON: ${{ inputs.reason }}
+        run: >-
+          node scripts/block.mjs --registry registry
+          --id "$ID" --action "$ACTION" --reason "$REASON"
+          ${VERSIONS:+--version "$VERSIONS"}
+          ${HASHES:+--sha256 "$HASHES"}
+      # No change means no commit. Publish still runs: it is safe to run twice.
+      - name: Commit to main
+        env:
+          ID: ${{ inputs.id }}
+          ACTION: ${{ inputs.action }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          git add registry
+          if git diff --cached --quiet; then
+            case "$ACTION" in
+              block) state="blocked" ;;
+              remove) state="removed" ;;
+              *) state="blocked and removed" ;;
+            esac
+            echo "Nothing changed: $ID is already $state. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "refern-registry[bot]"
+          git config user.email "refern-registry[bot]@users.noreply.github.com"
+          git commit -m "Registry: $ACTION $ID (run by $ACTOR)"
+          git push origin HEAD:main
+
+  publish:
+    needs: block
+    uses: ./.github/workflows/publish.yml
+    with:
+      ref: main
+    secrets: inherit

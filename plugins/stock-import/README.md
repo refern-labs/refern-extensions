@@ -10,7 +10,7 @@ the creator, the source page and the archive's caption.
 | Unsplash                     | free access key | `urls.raw`       |
 | Pexels                       | free API key    | `src.original`   |
 
-Paste the Unsplash or Pexels key in Settings > Extensions. The key stays in
+Paste the Unsplash or Pexels key on the Extensions page. The key stays in
 the operating system's credential store: the plugin sends
 `{{secret:unsplashAccessKey}}` in a header and the host fills it in.
 
@@ -37,8 +37,5 @@ the operating system's credential store: the plugin sends
 ## Build
 
 ```sh
-npm install
-npm run typecheck
-npm run build
-npm run validate
+node plugins/stock-import/build.mjs          # dist/search.html, .js, .css
 ```

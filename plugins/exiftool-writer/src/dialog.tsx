@@ -1,4 +1,4 @@
-// The write / export dialog (extensions plan 6.1.2): which files, which
+// The write / export dialog: which files, which
 // fields, in place or as copies; a question before an in-place write; then
 // progress with Stop and a summary.
 import { refern } from "@refern/plugin-sdk";

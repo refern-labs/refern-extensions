@@ -7,7 +7,10 @@ description: "Themes, app plugins and file format decoders for refern: how the t
 
 refern extensions add themes, tools and file formats to the app. There are
 three tiers. Each one is a folder with a `manifest.json`, packed into one
-`.refernplugin` file that people install in **Extensions**.
+`.refernplugin` file that people install on the **Extensions** page.
+
+To see what others have made, or to install one in a click, browse the
+[extension directory](https://www.refern.app/extensions).
 
 | Tier | `kind`   | You write                              | It can                                                                                                                                             | Template               |
 | ---- | -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -77,8 +80,7 @@ context menu that finds similar images and tags them 'similar'">.
    bundled files.
 3. Run: npm install, npm run typecheck, npm run build, npm run validate.
    Fix every error until all four pass.
-4. Tell me how to load the folder in refern (Extensions > Load
-   Developer Folder...), how to try the feature, and how to reload after a
+4. Tell me how to load the folder in refern (Load Developer Folder... on the Extensions page), how to try the feature, and how to reload after a
    change.
 ```
 
@@ -108,9 +110,10 @@ My format: <name, file extensions, and a link to its specification>.
 
 ## Get the templates
 
-The three starter templates are in `plugins/templates/` of [refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions): `theme-starter`, `app-plugin-starter` and
-`wasm-decoder-starter`. Copy the one you need to a new folder. Each one
-builds, validates and packs as it is.
+The three starter templates are in `plugins/templates/` of
+[refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions):
+`theme-starter`, `app-plugin-starter` and `wasm-decoder-starter`. Copy the one
+you need to a new folder. Each one builds, validates and packs as it is.
 
 For a minimal skeleton instead, run:
 
@@ -120,7 +123,7 @@ npx @refern/cli plugin init my-plugin --template app   # or theme, wasm-format
 
 ## What you need
 
-- refern with **Extensions** (refern 1.13 or later).
+- refern with the **Extensions** page (refern 1.13 or later).
 - Node 20 or later, for `refern-cli` and app plugins.
 - Rust 1.90 or later with the `wasm32-unknown-unknown` target, for format
   decoders.
@@ -128,17 +131,18 @@ npx @refern/cli plugin init my-plugin --template app   # or theme, wasm-format
 ## Reference implementations
 
 refern's own extensions are built with the same SDK and rules. Read them
-for complete, tested examples (in [refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions)).
+for complete, tested examples in
+[refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions).
 
-| Extension                                                      | Tier | Shows how to                                                                                                                                                                          |
-| -------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `refern.exiftool-writer` (`plugins/exiftool-writer`)           | 2    | A metadata sidebar panel, several dialogs from one page, `select` and `boolean` settings, item and folder menus, Managed ExifTool (`tools.exiftool.*`).                               |
-| `refern.pie-menu` (`plugins/pie-menu`)                         | 2    | An overlay at the pointer with a default shortcut, running app commands (`commands.list`, `commands.execute`), `refern.storage`.                                                      |
-| `refern.reverse-image-search` (`plugins/reverse-image-search`) | 2    | `net.fetch` to several hosts, a `secret` setting (`settings.getSecret`), thumbnails as bytes, `ui.openExternal`, `when` on commands and menus, linking a better copy to the original. |
-| `refern.stock-import` (`plugins/stock-import`)                 | 2    | An import dialog, `imports.enqueueUrls` and `imports.checkOrigins`, API keys sent as `{{secret:...}}` headers, tests of its security rules.                                           |
-| `refern.aseprite-decoder` (`plugins/aseprite-decoder`)         | 3    | One decoder for two formats that share an extension, the pixelated flag, a viewer page.                                                                                               |
-| `refern.font-preview` (`plugins/font-preview`)                 | 3    | Settings passed to the decoder (`cfg`), memory guards for compressed input, a viewer page.                                                                                            |
-| Themes (`plugins/themes/`)                                     | 1    | `refern.theme-studio-clay`, `refern.theme-oled-midnight`, `refern.theme-daylight-paper`, and `refern.theme-solarized-slate` (a dark and a light palette in one package).              |
+| Extension                                                      | Tier | Shows how to                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `refern.exiftool-writer` (`plugins/exiftool-writer`)           | 2    | A metadata sidebar panel, several dialogs from one page, `select` and `boolean` settings, item and folder menus, Managed ExifTool (`tools.exiftool.*`).                                                                                      |
+| `refern.pie-menu` (`plugins/pie-menu`)                         | 2    | An overlay at the pointer with a default shortcut, running app commands (`commands.list`, `commands.execute`), `refern.storage`.                                                                                                             |
+| `refern.reverse-image-search` (`plugins/reverse-image-search`) | 2    | `net.fetch` to several hosts, a `secret` setting (`settings.getSecret`), thumbnails as bytes, `ui.openExternal`, `when` on commands and menus, linking a better copy to the original.                                                        |
+| `refern.stock-import` (`plugins/stock-import`)                 | 2    | An import dialog, `imports.enqueueUrls` and `imports.checkOrigins`, API keys sent as `{{secret:...}}` headers, tests of its security rules.                                                                                                  |
+| `refern.aseprite-decoder` (`plugins/aseprite-decoder`)         | 3    | One decoder for two formats that share an extension, the pixelated flag, a viewer page.                                                                                                                                                      |
+| `refern.font-preview` (`plugins/font-preview`)                 | 3    | Settings passed to the decoder (`cfg`), memory guards for compressed input, a viewer page.                                                                                                                                                   |
+| Themes (`plugins/themes/`)                                     | 1    | `refern.theme-studio-clay`, `refern.theme-oled-midnight`, `refern.theme-daylight-paper`, `refern.theme-solarized-slate` (a dark and a light palette in one package), and `refern.theme-twilight-sky` (two palettes and a `backgroundImage`). |
 
 ## In these docs
 
@@ -149,5 +153,10 @@ for complete, tested examples (in [refern-labs/refern-extensions](https://github
 - [SDK and CLI reference](./sdk-and-cli.md): `@refern/plugin-sdk`, its UI
   controls, the decoder ABI, `@refern/sdk` and `refern-cli`.
 - [Security model](./security-model.md): what each tier can and cannot do.
+- [Publish to the extension directory](./publishing.md): list your
+  extension at refern.app/extensions, and how updates, blocks and removals
+  work.
+- [Developer policy](./developer-policy.md): the rules for listed
+  extensions.
 - [`llms-full.md`](./llms-full.md): all of the above in one file for AI
   coding agents.

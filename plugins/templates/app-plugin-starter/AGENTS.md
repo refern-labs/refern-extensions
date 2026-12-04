@@ -85,9 +85,9 @@ npm run pack
 1. Change `manifest.json` first (id, name, scopes, contributions), then the
    pages. Run `npm run validate` after each manifest change.
 2. Run `npm run typecheck && npm run build` until both pass.
-3. Tell the user to load this folder with **Settings > Extensions > Load
-   Developer Folder...** in refern. After a manifest change they turn the
+3. Tell the user to load this folder with **Load Developer Folder...** on refern's **Extensions** page. After a manifest change they turn the
    plugin off and on there; after a code change they reopen the dialog.
 
-Full API and manifest reference: `docs/extensions/llms-full.md` in the
-refern repository (`sdk-and-cli.md`, `manifest.md` for more detail).
+Full API and manifest reference: https://www.refern.app/docs/extensions/llms-full
+(more detail: https://www.refern.app/docs/extensions/sdk-and-cli and
+https://www.refern.app/docs/extensions/manifest).

@@ -229,9 +229,15 @@ if (response.status === 200) {
 | `imports.enqueueUrls({ folderId?, items: [{ url, tags? }], tags?, createMissing? })`                  | `write` and an `importSources` entry | `{ status, importId?, results }`                                               |
 | `imports.checkOrigins({ origins: [{ source, item }] })`                                               | `read`                               | `{ present: [{ source, item, itemId }] }`                                      |
 | `viewer.readCurrentFile()`                                                                            | a `formats[].viewer` frame           | `{ bytes, name, extension }`                                                   |
-| `tools.exiftool.status()`                                                                             | `managedTools: ["exiftool"]`         | `{ installed, version }`                                                       |
+| `tools.exiftool.status({ entityId? })`                                                                | `managedTools: ["exiftool"]`         | `{ installed, version, canWrite?, canInspect? }`                               |
 | `tools.exiftool.inspect({ entityId })`                                                                | `exiftool` and `read`                | all embedded tags of one file                                                  |
 | `tools.exiftool.write({ selection? or entityIds?, fields, mode, exportFolder?, descriptionSource? })` | `exiftool` and `write`               | `{ updated, skippedReadOnly, skippedUnsupported, skippedPlaceholder, failed }` |
+
+`tools.exiftool.status` with `entityId` also says whether your extension
+can read (`canInspect`) and write (`canWrite`) that item's file now: a
+live file on this computer (not online only or a cloud placeholder), and
+for a write a format ExifTool writes, a file not marked read-only and the
+`write` grant. Offer a write only when `canWrite` is true.
 
 `imports.enqueueUrls` downloads `https:` addresses only; an extension cannot
 import local files. For `tools.exiftool.write`, `fields` names what to write
@@ -470,9 +476,7 @@ reaches any other endpoint.
 
 ## `@refern/cli` (`refern-cli`)
 
-The command is `refern-cli` (`refern` is the app itself). One file, no
-runtime dependencies, Node 20+. Exit codes: 0 done, 1 failed, 2 wrong usage.
-`--json` prints JSON.
+The command is `refern-cli` (`refern` is the app itself). Install globally with `npm install -g @refern/cli` or run with `npx @refern/cli` (0.3.0+ for the directory commands, Node 20+, one file, no runtime dependencies). Exit codes: 0 done, 1 failed, 2 wrong usage. `--json` prints JSON.
 
 ### Extension commands
 
@@ -494,6 +498,43 @@ refern-cli plugin pack <dir> [--out <file>]
   [Packaging](./manifest.md#packaging-refernplugin)). It prints the file's
   size and SHA-256.
 
+### Extension directory commands
+
+```sh
+refern-cli plugin submit <dir> --registry <checkout>/registry --release <owner/repo@tag>
+    [--category <name>]... [--tag <word>]... [--license <spdx>] [--payment free|needs-paid-service]
+    [--support-url <url>] [--owner <github-login>]... [--listing <images dir>]
+    [--index <file|url>]
+refern-cli plugin check-entry <registry/<id>> [--package <file>] [--version <v>]
+    [--index <file|url>] [--app-version <v>] [--save-package <file>]
+```
+
+See [Publish to the extension directory](./publishing.md) for the whole
+flow.
+
+- `submit` reads the GitHub release (`owner/repo@tag`, or the release page
+  URL), downloads its `<id>-<version>.refernplugin` asset, and writes
+  `registry/<id>/entry.json` in your clone of the registry: the pin
+  (SHA-256, size, permissions, `minAppVersion`) and the listing facts. For
+  a listed extension it moves the listed version into `versions`. It copies
+  `icon.png` and `screenshot-<n>.*` from `--listing` (default
+  `<dir>/listing`), runs `check-entry` (with `--index` when given), and
+  prints the git and `gh` steps for the pull request. It reads from GitHub
+  and writes nothing there.
+  `GITHUB_TOKEN` is used when set; `GITHUB_API_URL` changes the API host.
+- `check-entry` runs every directory check that needs no pull request: the
+  entry's shape, the removed IDs and the kill list, look-alike IDs (and
+  names, with `--index`: the directory's `index.json`, a file or a URL such
+  as `https://dl.refern.app/plugins/index.json`; a name within one letter
+  of a listed one fails), then the package itself. It downloads the pinned
+  asset (or reads `--package`), checks the SHA-256 and size, and runs the
+  package checks refern uses for its built-in extensions: the strict
+  manifest, ZIP safety, files the manifest names, decoders that import
+  nothing, pages that load nothing from outside the package, theme
+  contrast, and permissions equal to the pin. Then the README and the
+  listing images. `--version` checks an earlier version of the entry.
+  Exit code 1 on any error.
+
 ### Library commands
 
 These need refern running with the Local API on and a token in
@@ -508,3 +549,19 @@ refern-cli tag add <item-id> <item-id> --tag reference --create
 refern-cli tag remove <item-id> --tag reference
 refern-cli import https://example.com/a.jpg --folder <folder-id> --tag sky
 ```
+
+`refern-cli api <method> </v1/path>` sends any Local API request and prints
+the JSON answer. Use it for what the commands above do not cover.
+
+```sh
+refern-cli api GET /v1/folders --query limit=10
+refern-cli api POST /v1/items/trash --body '{"itemIds":["<item-id>"]}'
+refern-cli api PATCH /v1/items --body @update.json   # a JSON file; --body - reads stdin
+refern-cli api GET /v1/items/<item-id>/thumbnail --out thumb.webp
+```
+
+`--query <key=value>` can be given more than once. `--idempotency-key <key>`
+makes a retried write safe. `--out <file>` saves a byte answer (GET only). A
+write may name `workspaceId` (from `refern-cli status`), so that it fails
+with `workspace_changed` if another library is open. Git Bash on Windows
+turns `/v1/...` into a Windows path, so there write `v1/folders`.

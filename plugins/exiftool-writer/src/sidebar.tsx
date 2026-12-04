@@ -1,9 +1,11 @@
-// The metadata sidebar panel (extensions plan 6.1.3, M4): one action that
+// The metadata sidebar panel: one action that
 // writes this item's metadata into its file, and a link to every raw tag.
-// The built-in Camera & File Details section shows the common tags.
+// The built-in Camera & File Details section shows the common tags. Each
+// shows only when the host says it can work on this file now
+// (`tools.exiftool.status` with the item).
 import { refern } from "@refern/plugin-sdk";
 import { FButton, FCheckbox, PluginShell } from "@refern/plugin-sdk/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   errorText,
@@ -23,10 +25,46 @@ type State =
   | { kind: "writing" }
   | { kind: "result"; text: string; error: boolean };
 
+/** What ExifTool can do with this item's file now; null while asked. */
+interface Access {
+  installed: boolean;
+  canWrite: boolean;
+  canInspect: boolean;
+}
+
 function SyncPanel() {
   const entityId = frameContext().entityIds?.[0] ?? null;
   const [state, setState] = useState<State>({ kind: "idle" });
   const [dontAsk, setDontAsk] = useState(false);
+  const [access, setAccess] = useState<Access | null>(null);
+
+  // The frame remounts for another item. A change of the ExifTool setup or
+  // of this plugin's settings asks again.
+  useEffect(() => {
+    if (!entityId) return;
+    let live = true;
+    const check = () =>
+      refern.tools.exiftool.status({ entityId }).then(
+        (status) => {
+          if (live)
+            setAccess({
+              installed: status.installed,
+              canWrite: status.canWrite === true,
+              canInspect: status.canInspect === true,
+            });
+        },
+        () => {
+          if (live)
+            setAccess({ installed: false, canWrite: false, canInspect: false });
+        },
+      );
+    void check();
+    const stop = refern.on("settings.changed", () => void check());
+    return () => {
+      live = false;
+      stop();
+    };
+  }, [entityId]);
 
   const write = async (confirmed: boolean) => {
     if (!entityId) return;
@@ -92,20 +130,37 @@ function SyncPanel() {
       </div>
     );
 
+  if (!access) return null;
+  if (!access.canWrite && !access.canInspect)
+    return (
+      <p
+        className="font-sans text-[10px] text-muted"
+        data-testid="exiftool-sync-unavailable"
+      >
+        {!access.installed
+          ? "Set up ExifTool on the Extensions page to write metadata into files."
+          : "ExifTool cannot read or write this file."}
+      </p>
+    );
+
   return (
     <div className="flex flex-col gap-2 font-sans text-xs text-on-background">
       <div className="flex flex-wrap items-center gap-2">
-        <FButton
-          variant="outline"
-          size="xs"
-          disabled={!entityId || state.kind === "writing"}
-          onClick={() => void write(false)}
-        >
-          {state.kind === "writing" ? "Writing..." : "Sync metadata to file"}
-        </FButton>
-        <FButton variant="ghost" disabled={!entityId} onClick={inspect}>
-          Inspect all raw ExifTool tags...
-        </FButton>
+        {access.canWrite && (
+          <FButton
+            variant="filled"
+            size="xs"
+            disabled={state.kind === "writing"}
+            onClick={() => void write(false)}
+          >
+            {state.kind === "writing" ? "Writing..." : "Sync metadata to file"}
+          </FButton>
+        )}
+        {access.canInspect && (
+          <FButton variant="ghost" onClick={inspect}>
+            Inspect all raw ExifTool tags...
+          </FButton>
+        )}
       </div>
       {state.kind === "result" && (
         <p

@@ -1,0 +1,10 @@
+# Changes to the registry tooling need a maintainer's review. Listings in
+# registry/<id>/ are checked by the Validate workflow and the owners in each
+# entry.json, so they have no code owner here.
+/.github/ @jaks024
+/scripts/ @jaks024
+/package.json @jaks024
+/registry/kill-list.json @jaks024
+/registry/removed.json @jaks024
+/registry/entry.schema.json @jaks024
+/registry/refern.*/ @jaks024

@@ -1,0 +1,29 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.theme-studio-clay",
+  "repo": "refern-labs/refern-extensions",
+  "owners": ["jaks024"],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.theme-studio-clay-v1.0.0/refern.theme-studio-clay-1.0.0.refernplugin",
+  "sha256": "b4a59b697a31aef723c97cf1de88ef821ee2a5ee433a8903a8b8f014d0dcdd94",
+  "bytes": 1297,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": [],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T05:14:34Z",
+  "notes": "",
+  "categories": ["themes"],
+  "tags": ["dark", "warm", "terracotta"],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "builtin": true,
+  "createdAt": "2026-12-04T04:35:05Z",
+  "versions": []
+}

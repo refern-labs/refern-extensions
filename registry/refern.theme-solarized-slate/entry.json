@@ -1,0 +1,29 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.theme-solarized-slate",
+  "repo": "refern-labs/refern-extensions",
+  "owners": ["jaks024"],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.theme-solarized-slate-v1.0.0/refern.theme-solarized-slate-1.0.0.refernplugin",
+  "sha256": "bb0a326b56d753a2cc955f0104ff2116eea7517b4bf28987ee195d7b8336f502",
+  "bytes": 1822,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": [],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T05:14:34Z",
+  "notes": "",
+  "categories": ["themes"],
+  "tags": ["dark", "light", "solarized", "low-glare"],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "builtin": true,
+  "createdAt": "2026-12-04T04:35:05Z",
+  "versions": []
+}

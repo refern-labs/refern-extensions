@@ -80,7 +80,7 @@ loads.
 | `apiVersion`    | number                           | yes             | Exactly `1`.                                                                                                                               |
 | `minAppVersion` | string                           | no              | The oldest refern version the extension needs, same format as `version`. refern refuses to install it on an older version (`app_too_old`). |
 | `author`        | string                           | no              | 1 to 80 characters.                                                                                                                        |
-| `description`   | string                           | no              | 1 to 400 characters. Shown in Extensions and the install confirm.                                                               |
+| `description`   | string                           | no              | 1 to 400 characters. Shown on the Extensions page and in the install confirm.                                                              |
 | `homepage`      | string or `null`                 | no              | An `https://` address.                                                                                                                     |
 | `fundingUrl`    | string or `null`                 | no              | An `https://` address.                                                                                                                     |
 | `kind`          | `"app"`, `"theme"` or `"format"` | yes             | The tier. It decides which other keys are allowed.                                                                                         |
@@ -128,7 +128,7 @@ What each scope allows:
 | `organize` | Rename, move, copy and trash files; edit and delete tags and creators; change smart folders and tag structures.      |
 
 The user sees every permission before an extension installs, and can turn
-an extension off at any time in **Extensions**. Ask for the
+an extension off at any time on the **Extensions** page. Ask for the
 fewest scopes you need: refern refuses a call outside the granted scopes
 with `scope_required` or `forbidden`.
 
@@ -269,7 +269,7 @@ decoder.
 
 ### `settings` (at most 64)
 
-Declarative settings that refern shows in **Extensions** under
+Declarative settings that refern shows on the **Extensions** page under
 the extension. Read them with `refern.settings.getAll()`; refern sends
 `settings.changed` when the user changes one. A format plugin's decoder gets
 them as JSON in `cfg`.
@@ -391,12 +391,14 @@ It refuses links, paths outside the folder, unsafe file names, more than
 deterministic (sorted entries, fixed time stamps): the same files give the
 same SHA-256, which the command prints.
 
-People install a package with **Extensions > Install from
-File...** (themes also from **Settings > General > Custom Theme**). refern
+People install a package with **Install from File...** on the **Extensions** page (themes also from **Settings > General > Custom Theme**). refern
 shows what it asks for first. A developer folder (**Load Developer
 Folder...**) is loaded in place, and refern serves from it only
 `manifest.json`, the files the manifest names and the top-level folders
 that hold them: never `src/`, `node_modules/` or `.env`.
 
-refern also keeps a kill list from the extension registry: a blocked id,
-version or package SHA-256 does not install or run.
+refern also keeps a kill list from the
+[extension directory](./publishing.md#blocks-and-removals). The app reads
+the directory index at start and every 24 hours and keeps its last copy
+when the index cannot be reached. A blocked id, version or package SHA-256
+does not install, and an installed one is turned off at that read.

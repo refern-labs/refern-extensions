@@ -33,8 +33,7 @@ commands listed here.
 - Verify before you finish: `refern-cli plugin validate .` must print
   `<id> <version> is valid.` (or `is valid (N warning(s)).`); app plugins must typecheck and build;
   decoders must pass `node check-decoder.mjs`.
-- The user loads the folder in refern with **Extensions > Load
-  Developer Folder...**.
+- The user loads the folder in refern with **Load Developer Folder...** on the **Extensions** page.
 
 ## 1. Templates
 
@@ -121,7 +120,7 @@ interface AppOrFormat extends Base {
       viewer?: { entry: string; maxFileBytes?: number };
     }[];
     settings?: {
-      // <= 64; shown in Extensions
+      // <= 64; shown on the Extensions page
       key: string; // /^[A-Za-z][A-Za-z0-9_]{0,63}$/
       type: "boolean" | "string" | "number" | "select" | "secret";
       label: string; // 1..120
@@ -333,7 +332,8 @@ refern.imports.enqueueUrls({ folderId?, items: { url; tags? }[], tags?, createMi
   // [write] + an importSources entry; https URLs only
 refern.imports.checkOrigins({ origins: { source; item }[] }): { present: { source; item; itemId }[] } // [read]
 refern.viewer.readCurrentFile(): { bytes: ArrayBuffer; name; extension }  // formats[].viewer frame
-refern.tools.exiftool.status(): { installed; version }                   // managedTools: ["exiftool"]
+refern.tools.exiftool.status({ entityId? }): { installed; version; canWrite?; canInspect? }
+  // managedTools: ["exiftool"]; with entityId, whether this extension can read and write that file now
 refern.tools.exiftool.inspect({ entityId }): Record<string, unknown>      // + [read]
 refern.tools.exiftool.write({ selection? | entityIds?, fields: { keywords?, hierarchicalKeywords?,
   creators?, description?, rating?, source?, copyright?: string | null }, mode: "inPlace" | "exportCopies",
@@ -519,11 +519,19 @@ return `Unsupported` above about 80% of the limit. Measure with
 
 ## 10. CLI
 
+Installed from npm (`@refern/cli`, `refern-cli` command, 0.3.0+, Node 20+):
+
 ```sh
 npx @refern/cli plugin init <dir> [--template app|theme|wasm-format] [--id <id>] [--name <name>]
 npx @refern/cli plugin validate <dir>      # strict manifest, theme colors/contrast, files exist
 npx @refern/cli plugin pack <dir> [--out <file>]   # -> <id>-<version>.refernplugin + SHA-256
-# --json on any command; exit 0 ok, 1 failed, 2 usage
+# Extension directory (a clone of github.com/refern-labs/refern-extensions):
+npx @refern/cli plugin submit <dir> --registry <clone>/registry --release <owner/repo@tag> --category <name>
+npx @refern/cli plugin check-entry <clone>/registry/<id>   # the registry's checks, before the pull request
+# Library commands (need Local API on + REFERN_API_TOKEN or --token):
+npx @refern/cli status | workspaces | search <text> | tag add|remove | import <url...>
+npx @refern/cli api <method> </v1/path> [--body <json>|@<file>|-] [--query k=v]... [--idempotency-key <k>] [--out <file>]
+# --json on any command; exit 0 ok, 1 failed, 2 usage. In Git Bash on Windows write v1/... (no leading /).
 ```
 
 The package holds `manifest.json`, README/LICENSE, every named file and the
@@ -535,9 +543,28 @@ Decoder: `node build.mjs` (cargo build + copy to `decoder.wasm`),
 `node check-decoder.mjs` (ABI self-test), `node check-decoder.mjs <file>
 --out preview.png`.
 
+Extension directory (refern.app/extensions; full guide: `publishing.md`,
+rules: `developer-policy.md`):
+
+- Requirements: public GitHub repository with an OSI license GitHub
+  detects; `README.md` in the package; `author`, `description` and
+  `minAppVersion` in the manifest; ID under your own name (`refern.` is
+  reserved, no ID or name one edit away from a listed one); "refern" in a
+  name only as "... for refern"; free (a `fundingUrl` is fine).
+- Images: `icon.png` 256 x 256 PNG; `screenshot-1` to `screenshot-6`
+  (`.png`, `.webp` or `.jpg`) 1600 x 1000; each at most 500 KB.
+- Flow: push a version tag (the starter templates' `release.yml` packs and
+  publishes the GitHub release) -> `plugin submit` -> one pull request that
+  changes only `registry/<id>/`. Later versions: only publish a release;
+  the registry opens the update within 3 hours and merges it on its own
+  when the checks pass, the permissions did not grow and the release is in
+  the pinned repository.
+- Blocks: the kill list in the index; the app turns a blocked extension off
+  at its next index read (at start, every 24 hours).
+
 ## 11. Load, reload, troubleshoot
 
-- Load: **Extensions > Load Developer Folder...** (the folder
+- Load: **Load Developer Folder...** on the **Extensions** page (the folder
   with `manifest.json`). Install a package: **Install from File...**.
   Themes: choose in **Settings > General > Custom Theme**.
 - Reload: code/CSS -> reopen the dialog (sidebar: select another item and

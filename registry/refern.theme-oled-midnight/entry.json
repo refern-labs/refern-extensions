@@ -1,0 +1,29 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.theme-oled-midnight",
+  "repo": "refern-labs/refern-extensions",
+  "owners": ["jaks024"],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.theme-oled-midnight-v1.0.0/refern.theme-oled-midnight-1.0.0.refernplugin",
+  "sha256": "e10247287c851c00f56f30eecd4b9022abe2577ab242b1df3deee474b2158832",
+  "bytes": 1278,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": [],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T05:14:34Z",
+  "notes": "",
+  "categories": ["themes"],
+  "tags": ["dark", "oled", "true-black"],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "builtin": true,
+  "createdAt": "2026-12-04T04:35:05Z",
+  "versions": []
+}

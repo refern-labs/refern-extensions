@@ -1,0 +1,46 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.stock-import",
+  "repo": "refern-labs/refern-extensions",
+  "owners": ["jaks024"],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.stock-import-v1.0.0/refern.stock-import-1.0.0.refernplugin",
+  "sha256": "18d8a78aec8dd6b2d81fd8e91dbd71c764d29e2c863ef7e714710aaedb2b21c0",
+  "bytes": 139015,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": ["read", "write"],
+    "includeNsfw": false,
+    "network": [
+      "collectionapi.metmuseum.org",
+      "images.metmuseum.org",
+      "images-api.nasa.gov",
+      "images-assets.nasa.gov",
+      "api.unsplash.com",
+      "images.unsplash.com",
+      "api.pexels.com",
+      "images.pexels.com"
+    ],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T09:31:49Z",
+  "notes": "",
+  "categories": ["import", "search"],
+  "tags": [
+    "stock",
+    "museum",
+    "public-domain",
+    "met",
+    "nasa",
+    "unsplash",
+    "pexels"
+  ],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "builtin": true,
+  "createdAt": "2026-12-04T04:35:05Z",
+  "versions": []
+}

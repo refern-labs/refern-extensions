@@ -1,4 +1,4 @@
-// The four archives `refern.stock-import` searches (extensions plan 6.5).
+// The four archives `refern.stock-import` searches.
 // Each adapter turns an archive's JSON into `StockResult`s. Everything an
 // archive returns is untrusted: an image address is kept only when it is
 // `https:` on that archive's own image host, so the plugin never asks the

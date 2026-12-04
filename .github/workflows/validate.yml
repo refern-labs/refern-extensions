@@ -1,0 +1,131 @@
+# Checks a pull request to the registry. It is only a check: branch
+# protection requires it, and a maintainer or the registry bot merges.
+#
+# It runs on pull_request_target, so this file and the scripts come from the
+# base branch, never from the pull request. That is safe here because:
+# - the check job runs only base code (scripts and refern-cli from base/);
+# - its token is read-only (contents and pull requests read);
+# - it has no secrets and no environment;
+# - the pull request is checked out into head/ and read as files (data) only.
+# It becomes unsafe when any step runs, installs or sources anything from
+# head/ (a script, package.json, npm install, a config file), when the check
+# job gets a secret, an environment or a write permission, or when the pull
+# request is checked out into base/ or over it.
+#
+# A new listing, a permission increase or an ownership change fails until a
+# maintainer adds the label maintainer-approved. Each run reads the labels
+# from the API, so any later label (needs-review, for example) runs the same
+# check again with the same result. A new push (or a reopen) removes the
+# label (the unapprove job), so it needs a new approval. Removing the label
+# runs the check again without it.
+name: Validate
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  # After a push, the approval no longer covers the pull request. Reopened
+  # counts as a push too: the branch may have moved while it was closed. The
+  # label is removed with this job's token, which starts no new run.
+  unapprove:
+    if: github.event.action == 'synchronize' || github.event.action == 'reopened'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Remove the label maintainer-approved
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if out=$(gh api -X DELETE "repos/$REPO/issues/$NUMBER/labels/maintainer-approved" 2>&1); then
+            echo "Removed the label maintainer-approved: a new push needs a new approval."
+          elif printf '%s' "$out" | grep -q "HTTP 404"; then
+            echo "The label maintainer-approved is not on the pull request."
+          else
+            printf '%s\n' "$out"
+            exit 1
+          fi
+
+  check:
+    needs: unapprove
+    # Runs when unapprove is skipped too (opened, labeled, unlabeled). A
+    # skipped check would count as passed, so it is never skipped.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    # One check at a time per pull request. A running check is never
+    # cancelled; a newer one waits and then reads the labels again.
+    concurrency:
+      group: validate-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Read the approval
+        id: approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          UNAPPROVE: ${{ needs.unapprove.result }}
+        run: |
+          approved=false
+          if [ "$UNAPPROVE" = "failure" ]; then
+            echo "The label maintainer-approved could not be removed after the push, so this run counts as not approved."
+          elif gh api --paginate "repos/$REPO/issues/$NUMBER/labels" --jq '.[].name' | grep -qx "maintainer-approved"; then
+            approved=true
+            echo "The pull request has the label maintainer-approved."
+          else
+            echo "The pull request does not have the label maintainer-approved."
+          fi
+          echo "approved=$approved" >> "$GITHUB_OUTPUT"
+      - name: Check out the base branch (scripts)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Check out the pull request (data only)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Install refern-cli
+        working-directory: base
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: List the changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # --no-renames: a rename lists only its new path, which would hide
+        # a file moved out of another extension's folder.
+        run: git -C head diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA" > changed.txt
+      - name: Check the pull request
+        working-directory: base
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          GITHUB_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ vars.REFERN_APP_VERSION }}
+          APPROVED: ${{ steps.approval.outputs.approved }}
+        run: >-
+          node scripts/check-pr.mjs
+          --base registry
+          --head ../head/registry
+          --changed ../changed.txt
+          --author "$AUTHOR"
+          ${APP_VERSION:+--app-version "$APP_VERSION"}
+          $( [ "$APPROVED" = "true" ] && echo --approved )

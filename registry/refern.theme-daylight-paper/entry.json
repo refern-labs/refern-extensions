@@ -1,0 +1,29 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.theme-daylight-paper",
+  "repo": "refern-labs/refern-extensions",
+  "owners": ["jaks024"],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.theme-daylight-paper-v1.0.0/refern.theme-daylight-paper-1.0.0.refernplugin",
+  "sha256": "d060288fe6a49c5ad6a6432a002c22db6816694e4d52422b286f67e5dc355dc9",
+  "bytes": 1302,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": [],
+    "includeNsfw": false,
+    "network": [],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T05:14:34Z",
+  "notes": "",
+  "categories": ["themes"],
+  "tags": ["light", "warm", "paper"],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "builtin": true,
+  "createdAt": "2026-12-04T04:35:05Z",
+  "versions": []
+}

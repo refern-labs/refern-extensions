@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/refern-labs/refern-extensions/blob/main/registry/entry.schema.json",
+  "title": "refern extension directory entry",
+  "description": "registry/<id>/entry.json. A pinned pointer to a GitHub release of the extension, with its listing facts. The name, author, description, homepage and fundingUrl come from the package's manifest.json, never from this file. `refern-cli plugin check-entry` runs every check that needs no GitHub API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "repo",
+    "owners",
+    "version",
+    "asset",
+    "sha256",
+    "bytes",
+    "minAppVersion",
+    "apiVersion",
+    "permissions",
+    "publishedAt",
+    "notes",
+    "categories",
+    "tags",
+    "license",
+    "payment",
+    "supportUrl",
+    "createdAt",
+    "versions"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "description": "The manifest id, equal to the folder name. IDs under refern. are reserved for refern.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+      "maxLength": 64
+    },
+    "repo": {
+      "description": "The public GitHub repository of the source, owner/name. Every asset is a release asset of it.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}$"
+    },
+    "owners": {
+      "description": "GitHub logins that may change this entry, besides the owner of repo.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+      }
+    },
+    "version": { "$ref": "#/$defs/semver" },
+    "asset": { "$ref": "#/$defs/asset" },
+    "sha256": { "$ref": "#/$defs/sha256" },
+    "bytes": { "$ref": "#/$defs/bytes" },
+    "minAppVersion": { "$ref": "#/$defs/semver" },
+    "apiVersion": { "const": 1 },
+    "permissions": { "$ref": "#/$defs/permissions" },
+    "publishedAt": { "$ref": "#/$defs/time" },
+    "notes": { "$ref": "#/$defs/notes" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "import",
+          "export",
+          "search",
+          "tagging",
+          "metadata",
+          "canvas",
+          "viewer",
+          "productivity",
+          "themes",
+          "formats",
+          "other"
+        ]
+      }
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 24,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "license": {
+      "description": "SPDX id of an OSI-approved license, equal to the license GitHub detects in repo.",
+      "type": "string"
+    },
+    "payment": {
+      "description": "free, or needs-paid-service when the extension needs a paid account of another service. Paid extensions are not listed.",
+      "enum": ["free", "needs-paid-service"]
+    },
+    "supportUrl": {
+      "description": "Where users report bugs, usually the issue tracker of repo.",
+      "type": "string",
+      "pattern": "^https://",
+      "maxLength": 300
+    },
+    "official": {
+      "description": "Made by refern. Only for IDs under refern.",
+      "type": "boolean"
+    },
+    "builtin": {
+      "description": "Shipped inside the app. Only for official entries.",
+      "type": "boolean"
+    },
+    "createdAt": { "$ref": "#/$defs/time" },
+    "versions": {
+      "description": "Earlier versions, newest first, each lower than version.",
+      "type": "array",
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/version" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^\\d{1,5}\\.\\d{1,5}\\.\\d{1,5}(?:-[0-9A-Za-z.-]{1,32})?$"
+    },
+    "asset": {
+      "description": "https://github.com/<repo>/releases/download/<tag>/<file>.refernplugin",
+      "type": "string",
+      "pattern": "^https://github\\.com/[^/]+/[^/]+/releases/download/[^/]+/[^/]+\\.refernplugin$"
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "bytes": { "type": "integer", "minimum": 1, "maximum": 134217728 },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "notes": {
+      "description": "Release notes, plain text or Markdown.",
+      "type": "string",
+      "maxLength": 2000
+    },
+    "permissions": {
+      "description": "The pin: exactly what the manifest asks for. A theme asks for nothing.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scopes", "includeNsfw", "network", "managedTools"],
+      "properties": {
+        "scopes": { "type": "array", "items": { "type": "string" } },
+        "includeNsfw": { "type": "boolean" },
+        "network": { "type": "array", "items": { "type": "string" } },
+        "managedTools": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "asset",
+        "sha256",
+        "bytes",
+        "minAppVersion",
+        "apiVersion",
+        "permissions",
+        "publishedAt",
+        "notes"
+      ],
+      "properties": {
+        "version": { "$ref": "#/$defs/semver" },
+        "asset": { "$ref": "#/$defs/asset" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "$ref": "#/$defs/bytes" },
+        "minAppVersion": { "$ref": "#/$defs/semver" },
+        "apiVersion": { "const": 1 },
+        "permissions": { "$ref": "#/$defs/permissions" },
+        "publishedAt": { "$ref": "#/$defs/time" },
+        "notes": { "$ref": "#/$defs/notes" }
+      }
+    }
+  }
+}

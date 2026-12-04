@@ -1,0 +1,43 @@
+{
+  "$schema": "../entry.schema.json",
+  "id": "refern.reverse-image-search",
+  "repo": "refern-labs/refern-extensions",
+  "owners": ["jaks024"],
+  "version": "1.0.0",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.reverse-image-search-v1.0.0/refern.reverse-image-search-1.0.0.refernplugin",
+  "sha256": "31bd386b5edf7e4cfbe95ab048a7fa1c51f3eef211dc379bec8dbf51d7ae3d56",
+  "bytes": 123520,
+  "minAppVersion": "1.12.0",
+  "apiVersion": 1,
+  "permissions": {
+    "scopes": ["read", "write"],
+    "includeNsfw": false,
+    "network": [
+      "saucenao.com",
+      "iqdb.org",
+      "ascii2d.net",
+      "api.trace.moe",
+      "danbooru.donmai.us",
+      "yande.re",
+      "konachan.com"
+    ],
+    "managedTools": []
+  },
+  "publishedAt": "2026-12-04T08:05:58Z",
+  "notes": "",
+  "categories": ["search", "import"],
+  "tags": [
+    "reverse-search",
+    "sources",
+    "higher-resolution",
+    "saucenao",
+    "iqdb"
+  ],
+  "license": "MIT",
+  "payment": "free",
+  "supportUrl": "https://github.com/refern-labs/refern-extensions/issues",
+  "official": true,
+  "builtin": true,
+  "createdAt": "2026-12-04T04:35:05Z",
+  "versions": []
+}

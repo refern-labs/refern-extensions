@@ -13,8 +13,7 @@ set to Dark and the light palette when it is set to Light.
 
 ## Try it in refern
 
-1. In refern, open **Settings > Extensions** and select **Load Developer
-   Folder...**. Choose this folder and confirm.
+1. In refern, open the **Extensions** page and select **Load Developer Folder...**. Choose this folder and confirm.
 2. Open **Settings > General**. In **Custom Theme**, choose **Starter
    Theme**. Switch between Light and Dark to see both palettes.
 3. Edit a color and save. To see the change, choose **Built-in** in
@@ -36,7 +35,7 @@ set to Dark and the light palette when it is set to Light.
    ```
 
    `pack` writes `<id>-<version>.refernplugin`. Share that file; people
-   install it with **Settings > Extensions > Install from File...**.
+   install it with **Install from File...** on the **Extensions** page.
 
 ## Rules the validator checks
 

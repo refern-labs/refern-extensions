@@ -1,7 +1,6 @@
 # Pie Menu (`refern.pie-menu`)
 
-A radial menu at the pointer with eight slices. Plan:
-See [docs/extensions](../../docs/extensions/index.md).
+A radial menu at the pointer with eight slices.
 
 - **Open:** `Alt+Q` (command `plugin:refern.pie-menu:radial`). Bind a mouse
   side button or pen button to **Open Pie Menu** in Settings, Shortcuts.
@@ -21,8 +20,10 @@ See [docs/extensions](../../docs/extensions/index.md).
 ## Build
 
 ```sh
-npm install
-npm run typecheck
-npm run build
-npm run validate
+node plugins/pie-menu/build.mjs
 ```
+
+It bundles `src/radial.tsx` and `src/configure.tsx` with React, the SDK
+client and the refern controls into `dist/`, with `app.css` from the theme
+tokens and Tailwind. `dist/` is not committed. Check types with
+`npx tsc -p plugins/pie-menu/tsconfig.json`.

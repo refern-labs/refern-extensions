@@ -1,0 +1,81 @@
+# Builds the directory from registry/ and uploads it to the download host
+# (dl.refern.app, R2 bucket refern-extensions, prefix plugins/), then asks the
+# landing site to rebuild. Runs on every push to main, once a day (fresh
+# counts on the site), by hand, and from the block workflow.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: [registry/**]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Branch or commit to publish
+        type: string
+        default: main
+    # Not required here: the R2 and hook secrets live in the
+    # registry-publish environment, which a caller cannot pass on, and the
+    # job reads them from that environment. publish.mjs stops when the R2
+    # ones are missing.
+    secrets:
+      R2_ENDPOINT:
+        required: false
+      R2_ACCESS_KEY_ID:
+        required: false
+      R2_SECRET_ACCESS_KEY:
+        required: false
+      LANDING_DEPLOY_HOOK_URL:
+        required: false
+      DISCORD_EXTENSIONS_WEBHOOK_URL:
+        required: false
+      VIRUSTOTAL_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: registry-publish
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Build the index
+        id: build
+        # Exit 2: an extension failed and was left out. Publish the rest (the
+        # kill list must always go out), then fail the job.
+        run: node scripts/build-index.mjs --registry registry --out build || echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Stop on a build error
+        if: steps.build.outputs.status != '' && steps.build.outputs.status != '2'
+        run: exit 1
+      - name: Upload
+        env:
+          S3_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          S3_REGION: auto
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          LANDING_DEPLOY_HOOK_URL: ${{ secrets.LANDING_DEPLOY_HOOK_URL }}
+          DISCORD_EXTENSIONS_WEBHOOK_URL: ${{ secrets.DISCORD_EXTENSIONS_WEBHOOK_URL }}
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        run: node scripts/publish.mjs --from build --target s3://refern-extensions
+      - name: Report extensions left out
+        if: steps.build.outputs.status == '2'
+        run: |
+          echo "build-index left out at least one extension; see the Build the index step."
+          exit 1

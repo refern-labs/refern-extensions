@@ -301,9 +301,9 @@ export class WriteRunError extends Error {
 export function errorText(error: unknown): string {
   if (error instanceof PluginRpcError) {
     if (error.code === "not_configured")
-      return "ExifTool is not set up. Download it or choose it in Settings > Extensions > ExifTool Metadata Writer.";
+      return "ExifTool is not set up. Download it or choose it on the Extensions page, under ExifTool Metadata Writer.";
     if (error.code === "forbidden")
-      return "This extension may not write files. Allow it to change your library in Settings > Extensions.";
+      return "This extension may not write files. Allow it to change your library on the Extensions page.";
     if (error.code === "workspace_changed")
       return "Another library opened. Nothing more was written.";
     return error.message;

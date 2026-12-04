@@ -1,0 +1,41 @@
+# Publishes a GitHub release with the packed theme when you push a version
+# tag, such as v1.2.0 for "version": "1.2.0" in manifest.json.
+# The refern extension directory finds the release within 3 hours and
+# proposes the update (https://www.refern.app/docs/extensions/publishing).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Pack
+        id: pack
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          ID=$(node -p "require('./manifest.json').id")
+          VERSION=$(node -p "require('./manifest.json').version")
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "The tag $TAG does not match manifest.json version $VERSION (expected v$VERSION)."
+            exit 1
+          fi
+          npx --yes @refern/cli@0.3.0 plugin validate .
+          npx --yes @refern/cli@0.3.0 plugin pack . --out "$ID-$VERSION.refernplugin"
+          echo "file=$ID-$VERSION.refernplugin" >> "$GITHUB_OUTPUT"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          FILE: ${{ steps.pack.outputs.file }}
+        run: gh release create "$TAG" "$FILE" --title "$TAG" --generate-notes --verify-tag

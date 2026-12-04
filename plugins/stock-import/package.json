@@ -8,24 +8,22 @@
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit",
     "validate": "refern-cli plugin validate .",
-    "pack": "refern-cli plugin pack .",
-    "test": "node --import tsx --test test/security.test.ts"
+    "pack": "refern-cli plugin pack ."
   },
   "dependencies": {
-    "@refern/plugin-sdk": "^0.1.0",
-    "@refern/sdk": "^0.1.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "@refern/plugin-sdk": "0.2.0",
+    "@refern/sdk": "0.1.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
-    "@refern/cli": "^0.1.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "esbuild": "^0.25.0",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.19",
-    "typescript": "^5.8.0",
-    "tsx": "^4.21.0"
+    "@refern/cli": "^0.2.0",
+    "@types/node": "24.6.2",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "esbuild": "0.28.1",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.19",
+    "typescript": "6.0.2"
   }
 }

@@ -55,8 +55,7 @@ and update the constants at the top of `src/decode.rs`.
 ## Try it in refern
 
 1. Build `decoder.wasm` (above).
-2. In refern, open **Settings > Extensions**, select **Load Developer
-   Folder...** and choose this folder.
+2. In refern, open the **Extensions** page, select **Load Developer Folder...** and choose this folder.
 3. Add a `.qoi` file to a library folder. Its thumbnail comes from this
    decoder. Files you already had are queued again when the plugin is
    turned on.

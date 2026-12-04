@@ -1,8 +1,7 @@
 # Reverse Image Search (`refern.reverse-image-search`)
 
 Find the source and a higher-resolution copy of an image, and import it
-linked to the item you have. Plan:
-See [docs/extensions](../../docs/extensions/index.md).
+linked to the item you have.
 
 - **Find Higher-Res / Source...** (item menu, single image): sends the
   item's thumbnail (`items.getThumbnail`, at most 1000 px, as JPEG) to
@@ -35,8 +34,8 @@ site can only be opened in the browser.
 ## Build
 
 ```sh
-npm install
-npm run typecheck
-npm run build
-npm run validate
+node plugins/reverse-image-search/build.mjs
 ```
+
+Same layout as the Pie Menu: `src/search.tsx` and `src/browser.tsx` become
+`dist/search.html` and `dist/browser.html`. `dist/` is not committed.

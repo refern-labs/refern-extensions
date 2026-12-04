@@ -56,7 +56,7 @@ const fetchJson: FetchJson = async (url, headers) => {
     const host = new URL(url).hostname;
     throw new Error(
       response.status === 401 || response.status === 403
-        ? `${host} refused the key. Check it in Settings > Extensions.`
+        ? `${host} refused the key. Check it on the Extensions page.`
         : `${host} answered ${response.status}.`,
     );
   }
@@ -73,7 +73,7 @@ const fetchJson: FetchJson = async (url, headers) => {
 
 function errorText(error: unknown): string {
   if (error instanceof PluginRpcError && error.code === "secret_missing")
-    return "Add your key in Settings > Extensions first.";
+    return "Add your key on the Extensions page first.";
   return error instanceof Error ? error.message : String(error);
 }
 

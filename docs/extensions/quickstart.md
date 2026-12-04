@@ -13,8 +13,8 @@ You need refern 1.13 or later and Node 20 or later.
 ## 1. Copy the template
 
 Copy `app-plugin-starter` from the starter templates (`plugins/templates/`
-in [refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions)) to a new folder, for example
-`color-tools`. Open a terminal in it.
+in [refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions))
+to a new folder, for example `color-tools`. Open a terminal in it.
 
 ```sh
 npm install
@@ -23,7 +23,7 @@ npm run build        # writes dist/index.html and dist/sidebar.html
 
 ## 2. Load it as a developer folder
 
-1. In refern, open **Extensions**.
+1. In refern, open the **Extensions** page.
 2. Select **Load Developer Folder...** and choose the folder that holds
    `manifest.json`.
 3. refern shows what the extension may do (here: read your library). Select
@@ -40,7 +40,7 @@ never pack or install again while you work.
    tags.
 2. Select one item and open the metadata sidebar. The **Starter Details**
    panel at the end shows its thumbnail, size and tags.
-3. In **Extensions**, the extension has a setting, **Items to
+3. On the **Extensions** page, the extension has a setting, **Items to
    list in the summary**. Change it and open the dialog again.
 4. In **Settings > Shortcuts > Extensions and tools**, give **Show
    Selection Summary...** a key.
@@ -56,7 +56,7 @@ npm run dev          # rebuilds dist/ each time you save
 | You changed                                          | To see it                                                                                                                                                                       |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Code, HTML or CSS (anything in `dist/`)              | Close and open the dialog again. For a sidebar panel, select another item and back.                                                                                             |
-| `manifest.json` (commands, panels, scopes, settings) | Turn the extension off and on in **Extensions**, or select **Load Developer Folder...** again.                                                                       |
+| `manifest.json` (commands, panels, scopes, settings) | On the **Extensions** page, turn the extension off and on, or select **Load Developer Folder...** again.                                                                        |
 | A theme file (Tier 1)                                | In **Settings > General > Custom Theme**, choose **Built-in**, then your theme again.                                                                                           |
 | `decoder.wasm` (Tier 3)                              | Select **Load Developer Folder...** again (or turn it off and on). New files get the new decoder; to redo files it already previewed, raise `version` in `manifest.json` first. |
 
@@ -84,8 +84,11 @@ npm run build
 npm run pack         # writes yourname.color-tools-0.1.0.refernplugin
 ```
 
-Others install that file with **Extensions > Install from
-File...**. Raise `version` in `manifest.json` for each new release.
+Others install that file with **Install from File...** on the **Extensions** page. Raise `version` in `manifest.json` for each new release.
+
+To list it in the [extension directory](https://www.refern.app/extensions),
+where people install it with one click and get your updates, see
+[Publish to the extension directory](./publishing.md).
 
 ## Theme and decoder in brief
 

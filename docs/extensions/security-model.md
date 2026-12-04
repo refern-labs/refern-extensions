@@ -24,13 +24,21 @@ by path, or reach the network or this computer directly.
   list of atoms, never evaluated as code).
 - **The user decides.** refern shows the scopes, network hosts and managed
   tools an extension asks for before it installs, and the user can turn it
-  off at any time in **Extensions**. A turned-off extension's
+  off at any time on the **Extensions** page. A turned-off extension's
   frames get no more answers at once.
 - **The registry kill list** can block an extension id, a version or a
   package SHA-256. Packages are deterministic ZIP files, so a SHA-256 names
-  exactly one build.
+  exactly one build. refern reads the list with the directory index at
+  start and every 24 hours, keeps its last copy when the index cannot be
+  reached, and turns a blocked extension off at that read. A blocked
+  version cannot be turned on again. So a block reaches a running app
+  within 24 hours.
+- **Directory extensions pass the same checks for every version** (see
+  [publishing](./publishing.md#the-checks)), and refern downloads them only
+  from its own host and installs a package only when its SHA-256 matches the
+  index.
 - **A developer folder** (**Load Developer Folder...**) is not checked by
-  the registry, and refern says so in the install confirm. It still serves
+  the refern directory, and refern says so in the install confirm. It still serves
   only the manifest and the files the manifest names (and their top-level
   folders), never `src/`, `.env` or `node_modules/`, and never through a
   link that leaves the folder.
@@ -67,7 +75,10 @@ frame-ancestors <the app>
 ```
 
 So a page loads only its own scripts, styles, fonts and images: no CDN, no
-other extension's files, no network connection, no inline `<script>`.
+other extension's files, no network connection, no inline `<script>`. The
+app page also enforces a `frame-src` content security policy that allows only
+`refern-plugin:` and refern's own bookmark player pages, so an extension frame
+cannot navigate itself to an external website to bypass `permissions.network`.
 
 **Calls.** The SDK talks to refern with `postMessage`. refern knows which
 extension a message comes from by the frame window that sent it, never by a
@@ -138,8 +149,7 @@ There is no `exec()`, shell or process API for extensions.
   rating, description, and so on). refern reads the values from the
   library, builds every ExifTool argument itself, runs its own ExifTool
   install, and replaces each file safely. The extension never passes a flag
-  or sees a path. Where ExifTool comes from is a setting in **Settings >
-  Extensions** only.
+  or sees a path. Where ExifTool comes from is a setting on the **Extensions** page only.
 - **External Tools** (**Settings > External Tools**) are programs the user
   picks to open files with. They live in a file on this device that no
   extension and no Local API token can read or write. refern runs them

@@ -49,9 +49,9 @@ npx @refern/cli plugin pack .       # writes <id>-<version>.refernplugin
 2. Change colors. Compute the contrast ratio for each pair in rule 4 before
    you finish; raise or lower lightness until each pair is 4.5:1 or more.
 3. Run `validate`. Fix every error and warning.
-4. Tell the user to load this folder in refern with **Settings >
-   Extensions > Load Developer Folder...**, then choose the theme in
+4. Tell the user to load this folder with **Load Developer Folder...** on
+   refern's **Extensions** page, then choose the theme in
    **Settings > General > Custom Theme**.
 
-Full reference: the refern extension docs (`docs/extensions/` in the refern
-repository: `manifest.md`, `llms-full.md`).
+Full reference: https://www.refern.app/docs/extensions/llms-full (the
+manifest in detail: https://www.refern.app/docs/extensions/manifest).

@@ -10,7 +10,7 @@ A refern app plugin (Tier 2): TypeScript, React and Vite, using
   that lists the selected items and their most used tags;
 - a **Starter Details** panel in the metadata sidebar when one item is
   selected: its thumbnail, size, tags and rating;
-- a setting, **Items to list in the summary**, in **Settings > Extensions**.
+- a setting, **Items to list in the summary**, on the **Extensions** page.
 
 It asks only for the `read` scope.
 
@@ -33,8 +33,7 @@ npm install
 npm run build        # writes dist/
 ```
 
-1. In refern, open **Settings > Extensions** and select **Load Developer
-   Folder...**. Choose this folder (the one with `manifest.json`) and
+1. In refern, open the **Extensions** page and select **Load Developer Folder...**. Choose this folder (the one with `manifest.json`) and
    confirm the permissions.
 2. Select some items, right-click one and choose **Show Selection
    Summary...**.
@@ -52,7 +51,7 @@ refern reads a developer folder from disk each time a frame opens, so:
 - **Code or CSS change:** close and open the dialog again; for the sidebar
   panel, select another item and back.
 - **`manifest.json` change** (a new command, panel, permission or setting):
-  turn the plugin off and on in **Settings > Extensions**, or select **Load
+  on the **Extensions** page, turn the plugin off and on, or select **Load
   Developer Folder...** again.
 
 To see errors, open the WebView's developer tools where your build of refern
@@ -66,8 +65,7 @@ npm run validate     # refern-cli plugin validate .
 npm run pack         # writes yourname.app-plugin-starter-0.1.0.refernplugin
 ```
 
-People install the `.refernplugin` file with **Settings > Extensions >
-Install from File...**. The package holds `manifest.json`, `README.md` and
+People install the `.refernplugin` file with **Install from File...** on the **Extensions** page. The package holds `manifest.json`, `README.md` and
 `dist/`, never `src/` or `node_modules/`.
 
 ## Make it yours
@@ -82,8 +80,10 @@ Install from File...**. The package holds `manifest.json`, `README.md` and
 4. Network: add each host to `permissions.network` and call
    `refern.net.fetch`. `fetch()` and `<img src="https://...">` are blocked.
 
-The first-party plugins in the refern repository are full examples:
-`plugins/pie-menu` (an overlay at the pointer, storage),
-`plugins/reverse-image-search` (network, secrets, imports),
-`plugins/stock-import` (an import source) and `plugins/exiftool-writer`
+The first-party plugins in
+[refern-labs/refern-extensions](https://github.com/refern-labs/refern-extensions)
+are full examples: [`plugins/pie-menu`](../../pie-menu) (an overlay at the
+pointer, storage), [`plugins/reverse-image-search`](../../reverse-image-search)
+(network, secrets, imports), [`plugins/stock-import`](../../stock-import)
+(an import source) and [`plugins/exiftool-writer`](../../exiftool-writer)
 (a sidebar panel, settings, Managed ExifTool).

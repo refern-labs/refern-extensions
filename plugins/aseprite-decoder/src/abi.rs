@@ -1,4 +1,5 @@
-﻿//! The refern Tier 3 format decoder ABI (see docs/extensions/sdk-and-cli.md).
+//! The refern format decoder ABI
+//! (https://www.refern.app/docs/extensions/sdk-and-cli#format-decoder-abi).
 //! `plugins/font-preview/src/abi.rs` is the same file; change both together.
 //!
 //! The host writes the file into memory from `refern_alloc`, calls

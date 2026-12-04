@@ -1,4 +1,4 @@
-// The cursor overlay (manifest `overlays` id `radial`, 340x340): eight
+// The cursor overlay (manifest `overlays` id `radial`, 384x384): eight
 // slices around a 24 px cancel center. The host centers this frame on the
 // pointer, closes it on Escape or a press outside it, and sends the app's
 // key releases as `overlay.keyup`; the frame never has focus.
@@ -9,13 +9,14 @@
 // - Tap, then choose: let go in the center and the menu stays; click a
 //   slice or press 1 to 8.
 import { refern } from "@refern/plugin-sdk";
-import { easeOut, PluginShell, transitions, usePluginContext } from "@refern/plugin-sdk/ui";
+import { PluginShell, usePluginContext } from "@refern/plugin-sdk/ui";
+import { easeOut, transitions } from "@refern/ui/motion";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { describeMacro, runCommand, runMacro } from "./actions.ts";
 import { loadConfig, SLICE_COUNT, type Slice, type Slices } from "./config.ts";
 
-const SIZE = 340;
+const SIZE = 384;
 const CENTER = SIZE / 2;
 const OUTER = 150;
 const INNER = 30;
@@ -25,6 +26,8 @@ const CANCEL_RADIUS = 12;
 const DEAD_ZONE = 24;
 const LABEL_RADIUS = (OUTER + INNER) / 2 + 6;
 const STEP = 360 / SLICE_COUNT;
+/** The note pill sits just below the ring. */
+const NOTE_TOP = CENTER + OUTER + 3;
 
 const polar = (radius: number, degrees: number) => {
   const rad = (degrees * Math.PI) / 180;
@@ -54,6 +57,49 @@ function sliceAt(x: number, y: number): number | null {
 }
 
 const ELLIPSIS = String.fromCharCode(0x2026);
+/** The note's widest line: the pill less its rounded ends. */
+const NOTE_TEXT_WIDTH = SIZE - 40;
+const NOTE_LINE_HEIGHT = 12;
+
+let measure: CanvasRenderingContext2D | null = null;
+/** The width of `text` at the note's 10 px, measured (CJK is wider). */
+function textWidth(text: string): number {
+  measure ??= document.createElement("canvas").getContext("2d");
+  if (!measure) return text.length * 5.6;
+  measure.font = `10px ${getComputedStyle(document.body).fontFamily}`;
+  return measure.measureText(text).width;
+}
+
+/**
+ * The note in at most two lines that fit the pill, broken at a space when
+ * there is one; what does not fit ends in an ellipsis. A host message in
+ * another language (German, French) is longer than its English one.
+ */
+function noteLines(note: string): string[] {
+  const lines: string[] = [];
+  let rest = note.trim();
+  while (rest && lines.length < 2) {
+    if (textWidth(rest) <= NOTE_TEXT_WIDTH) {
+      lines.push(rest);
+      rest = "";
+      break;
+    }
+    let end = rest.length;
+    while (end > 1 && textWidth(rest.slice(0, end)) > NOTE_TEXT_WIDTH) end--;
+    const space = rest.lastIndexOf(" ", end);
+    const cut = space > 0 ? space : end;
+    lines.push(rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+  }
+  if (rest) {
+    let last = lines[lines.length - 1];
+    while (last.length > 1 && textWidth(last + ELLIPSIS) > NOTE_TEXT_WIDTH)
+      last = last.slice(0, -1);
+    lines[lines.length - 1] = `${last.trimEnd()}${ELLIPSIS}`;
+  }
+  return lines;
+}
+
 const DIGITS = new Set(["1", "2", "3", "4", "5", "6", "7", "8"]);
 
 function subtitle(slice: Slice): string | null {
@@ -65,6 +111,13 @@ function subtitle(slice: Slice): string | null {
 function Radial() {
   const { init, theme } = usePluginContext();
   const reducedMotion = theme?.reducedMotion ?? init.reducedMotion;
+  // The frame is a square with a transparent background: a soft, short
+  // shadow stays inside it. A light page shows a shadow more, so it is
+  // lighter there.
+  const shadow =
+    (theme?.dataTheme ?? init.dataTheme) === "dark"
+      ? "drop-shadow(0 6px 14px rgb(0 0 0 / 0.28))"
+      : "drop-shadow(0 4px 12px rgb(0 0 0 / 0.12))";
   const [root, setRoot] = useState<Slices | null>(null);
   /** Nested rings opened, outermost first. */
   const [path, setPath] = useState<Slices[]>([]);
@@ -175,10 +228,12 @@ function Radial() {
     : `fill ${transitions.instant.duration}s cubic-bezier(${easeOut.join(",")}), opacity ${transitions.instant.duration}s cubic-bezier(${easeOut.join(",")})`;
   const focused = highlight !== null ? slices[highlight] : null;
   const note = message ?? (focused ? subtitle(focused) : null);
-  const shownNote =
-    note && note.length > 56 ? `${note.slice(0, 55)}${ELLIPSIS}` : note;
-  // About 5.6 px per character at 10 px, plus the pill's ends.
-  const noteWidth = Math.min(SIZE - 20, (shownNote?.length ?? 0) * 5.6 + 20);
+  const lines = note ? noteLines(note) : [];
+  const noteWidth = Math.min(
+    SIZE - 20,
+    Math.max(0, ...lines.map(textWidth)) + 20,
+  );
+  const noteHeight = 16 + (lines.length - 1) * NOTE_LINE_HEIGHT;
 
   return (
     <svg
@@ -200,7 +255,7 @@ function Radial() {
         cy={CENTER}
         r={OUTER + 4}
         className="fill-surface stroke-on-background/10"
-        style={{ filter: "drop-shadow(0 10px 30px rgb(0 0 0 / 0.25))" }}
+        style={{ filter: shadow }}
       />
       {slices.map((slice, index) => {
         const middle = -90 + index * STEP;
@@ -280,25 +335,37 @@ function Radial() {
           strokeLinecap="round"
         />
       </g>
-      {shownNote && (
+      {lines.length > 0 && (
         <g className="pointer-events-none">
           <rect
             x={CENTER - noteWidth / 2}
-            y={SIZE - 17}
+            y={NOTE_TOP}
             width={noteWidth}
-            height={16}
+            height={noteHeight}
             rx={8}
             className="fill-surface-elevated stroke-on-background/10"
           />
           <text
             x={CENTER}
-            y={SIZE - 9}
+            y={NOTE_TOP + noteHeight / 2}
             textAnchor="middle"
             dominantBaseline="central"
             className={`text-[10px] ${message ? "fill-danger" : "fill-muted"}`}
             role={message ? "alert" : undefined}
           >
-            {shownNote}
+            {lines.map((line, index) => (
+              <tspan
+                key={index}
+                x={CENTER}
+                dy={
+                  index === 0
+                    ? (-(lines.length - 1) * NOTE_LINE_HEIGHT) / 2
+                    : NOTE_LINE_HEIGHT
+                }
+              >
+                {line}
+              </tspan>
+            ))}
           </text>
         </g>
       )}
