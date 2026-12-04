@@ -23,7 +23,8 @@
     "themes"
   ],
   "tags": [
-    "test"
+    "test",
+    "launch-check"
   ],
   "license": "MIT",
   "payment": "free",
