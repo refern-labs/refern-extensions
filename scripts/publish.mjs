@@ -28,15 +28,18 @@ const quoted = (text, length) =>
       .slice(0, length) || "-"
   }\``;
 
+// The download Worker sets the Cache-Control header browsers get
+// (infra/online-service/downloads/worker.mjs); this table only keeps the
+// stored value in step with it.
 const TYPES = {
   ".refernplugin": [
     "application/octet-stream",
     "public, max-age=31536000, immutable",
   ],
-  ".md": ["text/markdown; charset=utf-8", "public, max-age=86400"],
-  ".png": ["image/png", "public, max-age=86400"],
-  ".webp": ["image/webp", "public, max-age=86400"],
-  ".jpg": ["image/jpeg", "public, max-age=86400"],
+  ".md": ["text/markdown; charset=utf-8", "public, max-age=3600"],
+  ".png": ["image/png", "public, max-age=300"],
+  ".webp": ["image/webp", "public, max-age=300"],
+  ".jpg": ["image/jpeg", "public, max-age=300"],
   ".json": ["application/json; charset=utf-8", "public, max-age=300"],
 };
 

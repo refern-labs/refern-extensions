@@ -152,7 +152,7 @@ new commits and adds it again.
 
 Your listing is on `refern.app/extensions` and in the app, on the
 **Extensions** page under **Available**, where people search, sort and
-install without a browser. Both show two numbers, each only from 5 on:
+install without a browser. Both show two numbers, each from 0:
 
 - **installs**: first installs by the app. Updates and website downloads
   do not count. A built-in extension shows none.
