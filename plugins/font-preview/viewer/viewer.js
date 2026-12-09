@@ -91,11 +91,7 @@ addEventListener("message", (event) => {
 function toBytes(value) {
   if (value instanceof ArrayBuffer) return new Uint8Array(value);
   if (ArrayBuffer.isView(value))
-    return new Uint8Array(
-      value.buffer,
-      value.byteOffset,
-      value.byteLength,
-    );
+    return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
   if (value && typeof value === "object")
     return toBytes(value.bytes ?? value.data);
   throw new Error("The host sent no file bytes.");
@@ -106,10 +102,7 @@ function toast(text) {
   $("toast").textContent = text;
   $("toast").classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(
-    () => $("toast").classList.remove("show"),
-    1400,
-  );
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 1400);
 }
 async function copy(text, label) {
   // The sandboxed frame may not allow the Clipboard API; asking it
@@ -133,8 +126,7 @@ function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
     if (key === "class") node.className = value;
-    else if (key.startsWith("on"))
-      node.addEventListener(key.slice(2), value);
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
     else if (key in node) node[key] = value;
     else node.setAttribute(key, value);
   }
@@ -153,11 +145,7 @@ async function inflate(data) {
 
 // The tables a page can read: name, fvar and cmap. Null for WOFF2.
 async function readTables(bytes) {
-  const view = new DataView(
-    bytes.buffer,
-    bytes.byteOffset,
-    bytes.byteLength,
-  );
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const tag = (o) => String.fromCharCode(...bytes.subarray(o, o + 4));
   const wanted = new Set(["name", "fvar", "cmap"]);
   const tables = {};
@@ -186,10 +174,7 @@ async function readTables(bytes) {
     const name = tag(o);
     if (wanted.has(name)) {
       const offset = view.getUint32(o + 8);
-      tables[name] = bytes.subarray(
-        offset,
-        offset + view.getUint32(o + 12),
-      );
+      tables[name] = bytes.subarray(offset, offset + view.getUint32(o + 12));
     }
   }
   return tables;
@@ -197,11 +182,7 @@ async function readTables(bytes) {
 
 function readNames(table) {
   if (!table) return {};
-  const view = new DataView(
-    table.buffer,
-    table.byteOffset,
-    table.byteLength,
-  );
+  const view = new DataView(table.buffer, table.byteOffset, table.byteLength);
   const count = view.getUint16(2);
   const strings = view.getUint16(4);
   const found = {};
@@ -217,9 +198,7 @@ function readNames(table) {
       for (let k = 0; k + 1 < length; k += 2)
         text += String.fromCharCode(view.getUint16(start + k));
     } else if (platform === 1) {
-      text = String.fromCharCode(
-        ...table.subarray(start, start + length),
-      );
+      text = String.fromCharCode(...table.subarray(start, start + length));
     } else continue;
     const english =
       (platform === 3 && language === 0x409) ||
@@ -231,11 +210,7 @@ function readNames(table) {
 
 function readAxes(table, names) {
   if (!table) return [];
-  const view = new DataView(
-    table.buffer,
-    table.byteOffset,
-    table.byteLength,
-  );
+  const view = new DataView(table.buffer, table.byteOffset, table.byteLength);
   const offset = view.getUint16(4);
   const count = view.getUint16(8);
   const size = view.getUint16(10);
@@ -256,11 +231,7 @@ function readAxes(table, names) {
 // Every code point the cmap maps to a glyph (formats 4 and 12).
 function readCmap(table) {
   if (!table) return null;
-  const view = new DataView(
-    table.buffer,
-    table.byteOffset,
-    table.byteLength,
-  );
+  const view = new DataView(table.buffer, table.byteOffset, table.byteLength);
   let best = null;
   for (let i = 0, n = view.getUint16(2); i < n; i++) {
     const o = 4 + i * 8;
@@ -269,8 +240,7 @@ function readCmap(table) {
     const offset = view.getUint32(o + 4);
     const format = view.getUint16(offset);
     const unicode =
-      platform === 0 ||
-      (platform === 3 && (encoding === 1 || encoding === 10));
+      platform === 0 || (platform === 3 && (encoding === 1 || encoding === 10));
     if (unicode && format === 12) best = { format, offset };
     else if (unicode && format === 4 && !best) best = { format, offset };
   }
@@ -426,8 +396,7 @@ async function show(bytes, fileName) {
 
   function variation() {
     return (
-      axes.map((a) => `"${a.tag}" ${state.axes[a.tag]}`).join(", ") ||
-      "normal"
+      axes.map((a) => `"${a.tag}" ${state.axes[a.tag]}`).join(", ") || "normal"
     );
   }
   function apply() {
@@ -553,16 +522,24 @@ $("file").addEventListener("change", async () => {
 });
 if (parent === window) offerPicker("No host app.");
 else {
+  // A sleeping or busy drive (a USB hard disk) can take several seconds
+  // to send the file. Say so, and wait as long as the SDK does (60 s).
+  const slow = setTimeout(
+    () => ($("status").textContent = "Still reading the file..."),
+    5000,
+  );
   const timeout = setTimeout(
     () => offerPicker("The app did not send the file."),
-    5000,
+    60_000,
   );
   rpc("viewer.readCurrentFile", {})
     .then((result) => {
+      clearTimeout(slow);
       clearTimeout(timeout);
       show(toBytes(result), result?.name);
     })
     .catch((error) => {
+      clearTimeout(slow);
       clearTimeout(timeout);
       offerPicker(error.message);
     });

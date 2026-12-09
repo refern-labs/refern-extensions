@@ -829,16 +829,24 @@ $("file").addEventListener("change", async () => {
 });
 if (parent === window) offerPicker("No host app.");
 else {
+  // A sleeping or busy drive (a USB hard disk) can take several seconds
+  // to send the file. Say so, and wait as long as the SDK does (60 s).
+  const slow = setTimeout(
+    () => ($("status").textContent = "Still reading the file..."),
+    5000,
+  );
   const timeout = setTimeout(
     () => offerPicker("The app did not send the file."),
-    5000,
+    60_000,
   );
   rpc("viewer.readCurrentFile", {})
     .then((result) => {
+      clearTimeout(slow);
       clearTimeout(timeout);
       show(toBytes(result));
     })
     .catch((error) => {
+      clearTimeout(slow);
       clearTimeout(timeout);
       offerPicker(error.message);
     });

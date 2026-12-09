@@ -1,7 +1,7 @@
 {
   "id": "refern.aseprite-decoder",
   "name": "Aseprite & Swatch Previews",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "minAppVersion": "1.12.0",
   "author": "Refern Labs",

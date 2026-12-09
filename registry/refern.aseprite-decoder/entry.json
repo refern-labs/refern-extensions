@@ -3,10 +3,10 @@
   "id": "refern.aseprite-decoder",
   "repo": "refern-labs/refern-extensions",
   "owners": ["jaks024"],
-  "version": "1.0.0",
-  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.aseprite-decoder-v1.0.0/refern.aseprite-decoder-1.0.0.refernplugin",
-  "sha256": "67ba482dd6805f557b3c2e2790e49496e559b31dfb546473978fee74e4b35468",
-  "bytes": 35410,
+  "version": "1.0.1",
+  "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.aseprite-decoder-v1.0.1/refern.aseprite-decoder-1.0.1.refernplugin",
+  "sha256": "656a9183d2703c56940221ed60e83e25a2843ba935f36ffb225a29b6aaffb1c1",
+  "bytes": 34729,
   "minAppVersion": "1.12.0",
   "apiVersion": 1,
   "permissions": {
@@ -15,7 +15,7 @@
     "network": [],
     "managedTools": []
   },
-  "publishedAt": "2026-12-04T09:31:49Z",
+  "publishedAt": "2026-12-09T01:50:23Z",
   "notes": "",
   "categories": ["formats", "viewer"],
   "tags": [
@@ -32,5 +32,22 @@
   "official": true,
   "builtin": true,
   "createdAt": "2026-12-04T04:35:05Z",
-  "versions": []
+  "versions": [
+    {
+      "version": "1.0.0",
+      "asset": "https://github.com/refern-labs/refern-extensions/releases/download/refern.aseprite-decoder-v1.0.0/refern.aseprite-decoder-1.0.0.refernplugin",
+      "sha256": "67ba482dd6805f557b3c2e2790e49496e559b31dfb546473978fee74e4b35468",
+      "bytes": 35410,
+      "minAppVersion": "1.12.0",
+      "apiVersion": 1,
+      "permissions": {
+        "scopes": [],
+        "includeNsfw": false,
+        "network": [],
+        "managedTools": []
+      },
+      "publishedAt": "2026-12-04T09:31:49Z",
+      "notes": ""
+    }
+  ]
 }
